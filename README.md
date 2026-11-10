@@ -1,4 +1,8 @@
-# Stashix Site
+<h1 align="center">
+  <img src="assets/icons/logo.svg" alt="" height="72">
+  <br>
+  <img src="assets/icons/wordmark.svg" alt="Stashix" height="88">
+</h1>
 
 Source for [stashix.net](https://stashix.net/): the documentation, guides and
 release notes for [Stashix](https://github.com/aroy-art/stashix), a self-hosted
@@ -9,8 +13,9 @@ The site is built with [Hugo](https://gohugo.io/) and the
 
 ## Run it locally
 
-You need Git, Go 1.27.3 or newer, and Hugo Extended 0.168.0. No Node.js or
-external Sass compiler is required.
+You need Git, Go 1.27.4 or newer, and Hugo 0.169.0 or newer (CI uses
+0.170.1). Any Hugo edition works: the theme's stylesheet is plain CSS, so no
+Extended build, Node.js or Sass compiler is required.
 
 ```bash
 git clone https://github.com/Aroy-Art/Stashix-Site.git
@@ -19,10 +24,9 @@ make serve
 ```
 
 Open <http://localhost:1313/>. The first run downloads the pinned OINK Hugo
-Module (`v1.4.0`).
+Module (`v1.8.0`).
 
-`make build` writes a production build to `public/`. Hugo prints a LibSass
-deprecation warning from the theme; it is expected.
+`make build` writes a production build to `public/`.
 
 ## Where things live
 
@@ -60,11 +64,12 @@ version. Downloads are cached for an hour (see `caches` in `hugo.yaml`).
 
 ## Contributing
 
-Corrections and new pages are welcome. Commits must be signed off
-(`git commit -s`) under the
+Corrections and new pages are welcome. For other ways to help with Stashix,
+see [how you can help](https://stashix.net/blog/post/how-to-help/). Commits
+must be signed off (`git commit -s`) under the
 [Developer Certificate of Origin](https://developercertificate.org/).
 
 ## License
 
 The site source and content are released under the [MIT License](LICENSE).
-Stashix itself is licensed under the AGPL-3.0.
+Stashix itself is licensed under the AGPL-3.0-or-later.

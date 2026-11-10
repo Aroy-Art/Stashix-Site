@@ -1,0 +1,99 @@
+/*
+ * Versioned docs styles. Copied into every tag build by
+ * scripts/build-versions.sh, so all versions match. Keep this file name:
+ * a tag's own head-end.html loads it by name.
+ */
+
+/*
+ * Docs version switcher, pinned to the bottom of the docs sidebar
+ * (layouts/_partials/stashix/version-switcher.html).
+ *
+ * The trigger, list and rows use OINK's sidebar-root switcher classes
+ * (td-shell-root__*), so they look like the "Docs" control at the top of the
+ * sidebar, preset overrides included. This file only adds the footer slot
+ * and the "Archived" note, and undoes the parts of .td-shell-root__pop that
+ * assume the theme's script: the list here is a popover above the trigger.
+ */
+
+.sx-version {
+  flex: none;
+  padding: 8px 16px 16px;
+}
+
+.sx-version__trigger {
+  cursor: pointer;
+}
+.sx-version__trigger:has(+ :popover-open) {
+  background: var(--td-shell-accent);
+}
+
+/* Quiet, like a row description: the archive banner already says it. */
+.sx-version__state {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--td-shell-muted-fg);
+}
+
+/* The theme shows its list with .td-is-open; this one is open while the
+   popover is. Closed, it must stay hidden: the theme's display:flex would
+   otherwise beat the browser's popover rule. A browser without popovers
+   drops these rules and shows the list under the trigger instead. */
+.sx-version__pop.td-shell-root__pop {
+  min-width: 0;
+  color: var(--bs-body-color);
+  opacity: 1;
+  transform: none;
+}
+.sx-version__pop:not(:popover-open) {
+  display: none;
+}
+.sx-version__pop .td-shell-root__item:hover {
+  text-decoration: none;
+}
+
+/* Opens above the trigger, as wide as it; flips below if there is no room.
+   The popover's invoker is its implicit anchor. */
+@supports (position-area: block-start) {
+  .sx-version__pop.td-shell-root__pop {
+    position: fixed;
+    inset: auto;
+    margin: 0 0 4px;
+    position-area: block-start span-inline-end;
+    position-try-fallbacks: flip-block;
+    inline-size: anchor-size(inline);
+  }
+}
+/* Popovers but no anchor positioning: sit over the sidebar's bottom-left
+   rather than in the middle of the viewport. */
+@supports selector(:popover-open) and (not (position-area: block-start)) {
+  .sx-version__pop.td-shell-root__pop {
+    position: fixed;
+    inset: auto auto 64px 16px;
+    margin: 0;
+    inline-size: min(16rem, calc(100vw - 32px));
+  }
+}
+
+/* The theme's motion for this list: a quick fade and scale, here from the
+   bottom since it opens upward. */
+@supports selector(:popover-open) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sx-version__pop.td-shell-root__pop {
+      transform-origin: bottom;
+      transition: opacity, transform, display, overlay;
+      transition-duration: var(--td-motion-duration-fast, 0.1s);
+      transition-timing-function: ease;
+      transition-behavior: allow-discrete;
+    }
+    .sx-version__pop.td-shell-root__pop:not(:popover-open) {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    @starting-style {
+      .sx-version__pop.td-shell-root__pop:popover-open {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+    }
+  }
+}

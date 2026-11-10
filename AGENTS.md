@@ -2,10 +2,11 @@
 
 ## OINK build baseline
 
-As of 2026-10-26, this site uses OINK v1.4.0 and Hugo Extended 0.168.0.
-Keep CI and local builds on this baseline. Do not enable `--panicOnWarning`
-or `HUGO_PANICONWARNING`; keep warnings visible and review them. The upstream
-LibSass deprecation warning is accepted. No external Sass compiler is required.
+As of 2026-11-28, this site uses OINK v1.8.0 and Hugo 0.170.1 (0.169.0 is
+the minimum). Keep CI and local builds on this baseline. Do not enable
+`--panicOnWarning` or `HUGO_PANICONWARNING`; keep warnings visible and review
+them. The theme's stylesheet is plain CSS: any Hugo edition works, and no Sass
+compiler is required.
 
 Production builds (`make build`, CI) run `scripts/purge-css.mjs` on `public/`
 after Hugo to drop unused CSS and refresh the stylesheet SRI hashes; this needs
