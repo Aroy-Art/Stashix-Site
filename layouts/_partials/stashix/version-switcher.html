@@ -1,0 +1,50 @@
+{{- /* StashiX: docs version switcher, pinned to the bottom of the sidebar
+     (shell/sidebar-panel.html). It reads the same params.versions list as
+     the navbar's Version menu, which scripts/build-versions.sh generates,
+     and links to the same page in each version (content/version-url.html).
+
+     Drawn as a twin of OINK's sidebar-root switcher at the top of the
+     sidebar: same trigger, list and row classes (td-shell-root__*), so it
+     follows the theme and its preset. The list is a popover that opens
+     upward, which gives Esc, light dismiss and focus return without the
+     theme's script.
+     Without Popover API support the list simply shows under the trigger.
+     Styles: assets/css/versions.css. */ -}}
+{{- with .Site.Params.versions }}
+{{- $current := $.Site.Params.version | default "latest" }}
+{{- $archived := $.Site.Params.archived_version }}
+{{- $currentName := $current }}
+{{- range . }}{{ if eq .version $current }}{{ $currentName = .name | default .version }}{{ end }}{{ end }}
+<div class="sx-version">
+  <button type="button" class="td-shell-root__trigger sx-version__trigger" popovertarget="sx-version-list">
+    <span class="td-shell-root__icon">{{ partialCached "shell/icon.html" "code-branch" "sx-version-branch" }}</span>
+    <span class="td-shell-root__title">{{ $currentName }}</span>
+    {{- if $archived }}<span class="sx-version__state">Archived</span>{{ end }}
+    {{ partialCached "shell/icon.html" "chevrons-up-down" "chevrons-up-down" }}
+  </button>
+  <nav id="sx-version-list" class="td-shell-root__pop sx-version__pop" popover aria-label="Docs versions">
+    {{- range . }}
+    {{- if ne .name "---" }}
+    {{- $entry := . }}
+    {{- $href := partial "content/version-url.html" (dict "page" $ "entry" $entry) }}
+    {{- if $href }}
+    {{- $isCurrent := eq $entry.version $current }}
+    <a class="td-shell-root__item{{ if $isCurrent }} td-is-active{{ end }}" href="{{ $href }}"
+      {{- if $isCurrent }} aria-current="page"{{ end }}>
+      <span class="td-shell-root__meta">
+        <span class="td-shell-root__item-title">{{ $entry.name | default $entry.version }}</span>
+        <span class="td-shell-root__item-desc">
+          {{- if eq $entry.version "latest" }}Newest
+          {{- else if $entry.date }}<time datetime="{{ $entry.date }}">{{ time.Format "Jan 2, 2006" $entry.date }}</time>
+          {{- end }}</span>
+      </span>
+      <span class="td-shell-root__check{{ if not $isCurrent }} td-is-hidden{{ end }}">
+        {{- partialCached "shell/icon.html" "check" "check" -}}
+      </span>
+    </a>
+    {{- end }}
+    {{- end }}
+    {{- end }}
+  </nav>
+</div>
+{{- end }}

@@ -20,6 +20,64 @@
  *   violet-700 oklch(49.1% 0.27 292.581) — action on light
  */
 
+/* ── Fonts ───────────────────────────────────────────────────────────────── */
+/* OINK 1.6 gave the ink preset serif text (Palatino) and Kai headings,
+   quotes and emphasis. Keep the site on the theme's default faces, as ink
+   was before: Inter for text, headings and UI, Chakra Petch for display,
+   IBM Plex Mono for metadata. The second selector matches the theme's
+   heading override on body and the print view. */
+[data-td-preset='ink'],
+[data-td-preset='ink'] :is(body, .td-print-view) {
+  --td-ui-font-family: 'Inter', var(--bs-body-font-family);
+  --td-body-font-family: var(--td-ui-font-family);
+  --td-heading-font-family: var(--td-body-font-family);
+  --td-quote-font-family: var(--td-body-font-family);
+  --td-emphasis-font-family: var(--td-body-font-family);
+  --td-heading-emphasis-font-family: var(--td-heading-font-family);
+}
+
+/* OINK 1.6 also wrote ink's docs headings by hand: text weight, italic
+   sections, an ink-bleed shadow, gold on dark paper and a fading brush
+   stroke over each section. Put back the headings the site had: upright,
+   semi-bold, tight, with a solid rule over each section. */
+[data-td-preset='ink'] .td-content :is(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6),
+[data-td-preset='ink'][data-bs-theme='dark'] .td-content :is(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6) {
+  color: var(--bs-emphasis-color);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-shadow: none;
+}
+[data-td-preset='ink'] .td-content .td-page-heading > :is(h1, .h1) {
+  font-weight: 600;
+}
+[data-td-preset='ink'] .td-content :is(h2, .h2, h3, .h3) {
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+[data-td-preset='ink'] .td-content > :is(h2, .h2),
+[data-td-preset='ink'] .td-content > :is(h2, .h2):dir(rtl) {
+  padding-block-start: 0.8rem;
+  border-top: 2px solid var(--bs-emphasis-color);
+  background: none;
+}
+
+/* OINK 1.6 also gave ink blog and book pages a drop cap on the first
+   paragraph. Release pages open with a link, where it looks broken, and the
+   site never had one: keep the first letter plain. Same selector as the
+   theme's rule, so it wins on order. */
+[data-td-preset='ink'] :is(
+  .td-page:is(.td-blog, .td-book) .td-content,
+  .td-section.td-book .td-content:has(> .td-page-heading .td-book-number):not(:has(> .td-section-index))
+) > p:first-of-type:not(:lang(ar), :lang(fa), :lang(he), :lang(hi), :lang(bn))::first-letter {
+  float: none;
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
 /* ── Light ───────────────────────────────────────────────────────────────── */
 [data-td-preset='ink'] {
   --bs-body-bg:        oklch(95.5% 0.018 85);
@@ -294,40 +352,17 @@
   color: rgb(255 255 255 / 0.8);
   font-size: 0.85rem;
   line-height: 1.5;
-}
-/* "More coming soon" sticker on the comic-formats metric (first item). */
-.sx-band .td-landing-metric:first-child { position: relative; }
-.sx-band .td-landing-metric:first-child::after {
-  content: "More coming soon!";
-  position: absolute;
-  top: -4px;
-  left: calc(50% + 1.6rem);
-  padding: 4px 10px;
-  border: 2px solid oklch(13% 0.028 261.692);
-  border-radius: 4px;
-  background: oklch(87% 0.13 195);
-  color: oklch(13% 0.028 261.692);
-  font-size: 0.7rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  white-space: nowrap;
-  box-shadow: 3px 3px 0 oklch(13% 0.028 261.692 / 0.55);
-  transform: rotate(-6deg);
-  pointer-events: none;
-}
-/* Narrow columns: centre the sticker above the number instead. */
-@media (max-width: 767.98px) {
-  .sx-band .td-landing-metric:first-child::after {
-    top: -1.9rem;
-    left: 50%;
-    transform: translateX(-50%) rotate(-4deg);
-  }
+  text-wrap: balance;
 }
 @media (max-width: 767.98px) {
   .sx-band .td-landing-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ── Landing grid: the ink preset turns the theme's background grid off,
+   but production's CSS purge dropped that rule, so the live site always
+   showed it. Keep it on deliberately so dev and production match. ───────── */
+html[data-td-preset='ink'] .td-landing-landing { --td-grid: rgba(47, 103, 147, 0.06); }
+html[data-td-preset='ink'][data-bs-theme='dark'] .td-landing-landing { --td-grid: rgba(120, 150, 190, 0.055); }
 
 /* ── Feature cards: printed panels with a hard ink shadow on hover ───────── */
 .sx-features .td-landing-section__head { text-align: center; }
@@ -347,6 +382,140 @@
   background: var(--sx-violet);
   color: #fff;
   box-shadow: 3px 3px 0 var(--sx-pop);
+}
+
+/* Corner ribbon on a card that asks for help, e.g. testers for a feature. */
+.sx-features .td-landing-card.sx-card--help {
+  position: relative;
+  overflow: hidden;
+}
+.sx-card--help .td-landing-card__meta {
+  position: absolute;
+  top: 32px;
+  right: -48px;
+  z-index: 1;
+  width: 190px;
+  margin: 0;
+  padding: 5px 0;
+  transform: rotate(45deg);
+  background: #facc15;
+  color: oklch(13% 0.028 261.692);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: 0 2px 0 oklch(13% 0.028 261.692 / 0.35);
+}
+.sx-card--help .td-landing-card__meta a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+.sx-card--help .td-landing-card__meta a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 767.98px) {
+  .sx-features .td-landing-card.sx-card--help { padding-right: 60px; }
+  .sx-card--help .td-landing-card__meta {
+    top: 26px;
+    right: -36px;
+    width: 150px;
+    padding: 3px 0;
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Primary features: big panels, at most six (phones keep the compact layout). */
+@media (min-width: 768px) {
+  .sx-features:not(.sx-features--more) .td-landing-card {
+    padding: clamp(26px, 3.4vw, 36px);
+  }
+  .sx-features:not(.sx-features--more) .td-landing-card__media {
+    width: 56px;
+    height: 56px;
+    font-size: 1.5rem;
+  }
+  .sx-features:not(.sx-features--more) .td-landing-card h3 {
+    font-size: 1.35rem;
+  }
+}
+
+/* Other features: a compact grid tucked under the primary cards, one grid
+   gap below them, with a closing line under it. */
+.sx-features:not(.sx-features--more) { padding-bottom: 16px; }
+.sx-features--more {
+  border-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.sx-more-note {
+  border-top: 0;
+  padding-top: 28px;
+  text-align: center;
+}
+.sx-more-note .td-landing-markdown { margin-inline: auto; text-align: center; }
+.sx-more-note .td-landing-markdown p {
+  margin: 0;
+  color: var(--bs-secondary-color);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 700;
+}
+.sx-features--more .td-landing-card-grid { gap: 12px; }
+.sx-features--more .td-landing-card {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 12px;
+  align-content: start;
+  padding: 16px;
+}
+.sx-features--more .td-landing-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--sx-pop);
+}
+.sx-features--more .td-landing-card__media {
+  grid-row: 1 / span 2;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  font-size: 0.95rem;
+  box-shadow: 2px 2px 0 var(--sx-pop);
+}
+.sx-features--more .td-landing-card h3 {
+  margin: 2px 0 4px;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.sx-features--more .td-landing-card__description p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+/* Phones: two narrow columns, icon above the text. */
+@media (max-width: 767.98px) {
+  .sx-features.sx-features--more .td-landing-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sx-features.sx-features--more .td-landing-card {
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+  }
+  .sx-features.sx-features--more .td-landing-card__media {
+    width: 32px;
+    height: 32px;
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+  }
+  .sx-features.sx-features--more .td-landing-card h3 { font-size: 0.95rem; }
+  .sx-features.sx-features--more .td-landing-card__description p { font-size: 0.82rem; }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .sx-features--more .td-landing-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ── Final CTA: violet cover panel ───────────────────────────────────────── */
@@ -391,6 +560,22 @@
   --td-control-bg: transparent;
   --td-control-border: rgb(255 255 255 / 0.6);
   color: #fff !important;
+}
+
+/* ── Translation call: a quieter panel than the closing CTA ──────────────── */
+.sx-translate { border-top: 0; }
+.sx-translate .td-landing-final-cta {
+  border: 2px solid var(--bs-border-color);
+  border-radius: 12px;
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--bs-secondary-bg);
+  box-shadow: 6px 6px 0 var(--sx-pop);
+}
+.sx-translate .td-landing-final-cta > p > strong {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
 }
 
 /* ── Quick start: centred like a code card ───────────────────────────────── */
@@ -514,29 +699,36 @@
   top: -8px;
 }
 
-/* ── Feature cards on phones: two compact columns instead of one ─────────── */
+/* ── Feature cards on phones: one compact column, icon beside the text ──── */
 @media (max-width: 767.98px) {
   .sx-features .td-landing-card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
   .sx-features .td-landing-card {
-    padding: 16px 14px;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+    align-content: start;
+    padding: 16px;
   }
   .sx-features .td-landing-card__media {
-    width: 36px;
-    height: 36px;
-    margin-bottom: 12px;
-    font-size: 1rem;
+    grid-row: 1 / span 2;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    font-size: 1.05rem;
   }
   .sx-features .td-landing-card h3 {
-    margin-bottom: 6px;
+    margin: 2px 0 4px;
     font-size: 1rem;
-    line-height: 1.2;
+    line-height: 1.25;
   }
-  .sx-features .td-landing-card__description {
-    font-size: 0.82rem;
-    line-height: 1.45;
+  .sx-features .td-landing-card__description p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 }
 
