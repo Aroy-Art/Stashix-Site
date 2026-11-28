@@ -395,6 +395,22 @@
   color: #fff !important;
 }
 
+/* ── Translation call: a quieter panel than the closing CTA ──────────────── */
+.sx-translate { border-top: 0; }
+.sx-translate .td-landing-final-cta {
+  border: 2px solid var(--bs-border-color);
+  border-radius: 12px;
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--bs-secondary-bg);
+  box-shadow: 6px 6px 0 var(--sx-pop);
+}
+.sx-translate .td-landing-final-cta > p > strong {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
 /* ── Quick start: centred like a code card ───────────────────────────────── */
 .sx-quickstart .td-landing-section__head { text-align: center; }
 .sx-quickstart .td-landing-command-box {
