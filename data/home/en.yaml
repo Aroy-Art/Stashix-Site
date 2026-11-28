@@ -20,7 +20,7 @@ metrics:
   class: sx-band
   columns: 4
   items:
-    - { value: 10, label: File formats, desc: "CBZ&nbsp;· CBR&nbsp;· CB7&nbsp;· EPUB&nbsp;· PDF<br>MOBI&nbsp;· AZW3&nbsp;· AZW&nbsp;· FB2&nbsp;· FBZ" }
+    - { value: 10, label: File formats, desc: "CBZ&nbsp;· CBR&nbsp;· CB7&nbsp;· EPUB&nbsp;· PDF&nbsp;· MOBI&nbsp;· AZW3&nbsp;· AZW&nbsp;· FB2&nbsp;· FBZ" }
     - { value: 3, label: Ways to sync, desc: "OPDS&nbsp;1.2 and 2.0&nbsp;· KOReader&nbsp;· Kobo" }
     - { value: 5, suffix: s, label: To auto-import, desc: new files in watched folders }
     - { value: 100, suffix: "%", label: Free & open source, desc: AGPL-3.0-or-later }
