@@ -15,7 +15,7 @@ languages:
     weight: 1
     title: *siteTitle
     params:
-      description: Free, open-source, self-hosted comic and manga library. Read CBZ, CBR and CB7 in your browser, plus PDF and EPUB as page images, with automatic metadata matching.
+      description: Free, open-source, self-hosted library for comics, manga and ebooks. Read CBZ, EPUB, PDF and more in your browser, and sync with KOReader, Kobo and OPDS apps.
 
 markup:
   goldmark:
