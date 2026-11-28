@@ -7,8 +7,9 @@ tags: [announcement, contributing]
 categories: [news]
 ---
 
-StashiX [0.0.1](/blog/release/0.0.1/) is out, and it's usable: you can point
-it at your comics, read them in the browser and have metadata matched for you.
+StashiX [0.1.0](/blog/release/0.1.0/) is out, and it's usable: you can point
+it at your comics, manga and ebooks, read them in the browser or on your
+e-reader, and have metadata matched for you.
 But it's early software, and you should know what that means before you rely
 on it.
 
@@ -38,15 +39,16 @@ and use it. When something goes wrong, open an issue on
 StashiX version, how you installed it, what you did and what happened instead.
 The server log (`docker compose logs stashix`) usually helps.
 
-Files that won't open, series that group wrongly and metadata that matches
-the wrong issue are all worth reporting, even if you're not sure it's a bug.
+Files that won't open, books that open in the wrong reader, series that group
+wrongly and metadata that matches the wrong issue are all worth reporting,
+even if you're not sure it's a bug.
 
 ### Suggest features {#features}
 
 Tell us what's missing. The [roadmap](https://github.com/aroy-art/stashix#todo)
-lists what's planned, including more formats, more metadata sources, reading
-lists and localized dates and numbers. Feature requests help decide what
-comes first.
+lists what's planned, including more metadata sources, duplicate and
+missing-issue detection, single sign-on and writing edits back to Calibre.
+Feature requests help decide what comes first.
 
 ### Improve the documentation {#docs}
 
@@ -66,14 +68,15 @@ details.
 
 StashiX is written in Elixir with Phoenix LiveView. The
 [development instructions](https://github.com/aroy-art/stashix#development)
-cover running it from source. Sign off each commit (`git commit -s`) to
+cover running it from source. Sign off each commit (`git commit -s`) under
+the [Developer Certificate of Origin](https://developercertificate.org/) to
 certify you wrote it or have the right to submit it under the project's
 licence.
 
 ### Spread the word {#share}
 
-Star the [repository](https://github.com/aroy-art/stashix) and tell people
-who keep a comic or manga collection about it.
+Star the [repository](https://github.com/aroy-art/stashix) and tell anyone
+who keeps a comic, manga or ebook collection about it.
 
 ## Found a security issue? {#security}
 
