@@ -20,6 +20,22 @@
  *   violet-700 oklch(49.1% 0.27 292.581) — action on light
  */
 
+/* ── Fonts ───────────────────────────────────────────────────────────────── */
+/* OINK 1.6 gave the ink preset serif text (Palatino) and Kai headings,
+   quotes and emphasis. Keep the site on the theme's default faces, as ink
+   was before: Inter for text, headings and UI, Chakra Petch for display,
+   IBM Plex Mono for metadata. The second selector matches the theme's
+   heading override on body and the print view. */
+[data-td-preset='ink'],
+[data-td-preset='ink'] :is(body, .td-print-view) {
+  --td-ui-font-family: 'Inter', var(--bs-body-font-family);
+  --td-body-font-family: var(--td-ui-font-family);
+  --td-heading-font-family: var(--td-body-font-family);
+  --td-quote-font-family: var(--td-body-font-family);
+  --td-emphasis-font-family: var(--td-body-font-family);
+  --td-heading-emphasis-font-family: var(--td-heading-font-family);
+}
+
 /* ── Light ───────────────────────────────────────────────────────────────── */
 [data-td-preset='ink'] {
   --bs-body-bg:        oklch(95.5% 0.018 85);
