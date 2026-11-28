@@ -92,7 +92,7 @@ Events for files StashiX itself just wrote (metadata write-back) are suppressed 
 
 If the watcher can't start, StashiX keeps running without it and **Admin → Libraries** shows **Live file watching is off** with the reason. New and changed files then appear only after you run **Scan** on a library.
 
-On Linux the watcher needs `inotify-tools`. The Docker image includes it from version 0.0.2; if you see this notice on an older image, [update StashiX](/docs/get-started/installation/#update).
+On Linux the watcher needs `inotify-tools`. The Docker image includes it; if you see this notice in Docker, you're on an old image, so [update StashiX](/docs/get-started/installation/#update).
 
 ---
 

@@ -72,8 +72,8 @@ an rsync, show up as missing on the **Health** page and come back on their
 own once they arrive.
 
 > [!NOTE]
-> Writing edits from StashiX back into Calibre is planned, but not in this
-> release. Until then, Calibre is where metadata is edited.
+> StashiX doesn't write edits back into Calibre, so Calibre is where
+> metadata is edited.
 
 ## Calibre folders in a normal library {#folder-libraries}
 

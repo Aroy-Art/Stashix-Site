@@ -154,8 +154,9 @@ file fails and is logged as an error.
 
 ## Update StashiX {#update}
 
-The Compose file pins StashiX to one version, for example
-`ghcr.io/aroy-art/stashix:0.0.1`, so it only changes when you change that tag.
+The Compose file pins StashiX to one version, as in
+`ghcr.io/aroy-art/stashix:<version>`, so it only changes when you change that
+tag.
 
 1. Read the [release notes](/blog/release/) for the new version. Before 1.0
    the database schema can change between any two releases.

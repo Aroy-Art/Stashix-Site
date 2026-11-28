@@ -1,15 +1,14 @@
 ---
 title: StashiX is early. Here's how you can help
 linkTitle: How you can help
-description: StashiX is early software. What that means if you run it today, and how you can help by testing, reporting bugs, improving the docs, translating or contributing code.
+description: StashiX is early software. What that means if you run it, and how you can help by testing, reporting bugs, improving the docs, translating or contributing code.
 date: 2026-11-11
 tags: [announcement, contributing]
 categories: [news]
 ---
 
-StashiX [0.1.0](/blog/release/0.1.0/) is out, and it's usable: you can point
-it at your comics, manga and ebooks, read them in the browser or on your
-e-reader, and have metadata matched for you.
+StashiX is usable: you can point it at your comics, manga and ebooks, read
+them in the browser or on your e-reader, and have metadata matched for you.
 But it's early software, and you should know what that means before you rely
 on it.
 
@@ -46,9 +45,7 @@ even if you're not sure it's a bug.
 ### Suggest features {#features}
 
 Tell us what's missing. The [roadmap](https://github.com/aroy-art/stashix#todo)
-lists what's planned, including more metadata sources, duplicate and
-missing-issue detection, single sign-on and writing edits back to Calibre.
-Feature requests help decide what comes first.
+lists what's planned, and feature requests help decide what comes first.
 
 ### Improve the documentation {#docs}
 

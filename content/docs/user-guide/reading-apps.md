@@ -77,8 +77,8 @@ StashiX recognises each book by KOReader's default **Binary** document
 matching, so keep that setting.
 
 > [!NOTE]
-> App passwords made before KOReader sync was added don't work with
-> KOReader. The App passwords panel marks them; make a new one.
+> Some older app passwords don't work with KOReader. The App passwords
+> panel marks them; make a new one.
 
 ## Kobo eReaders {#kobo}
 

@@ -58,8 +58,8 @@ status. See [Calibre libraries](/docs/admin-guide/calibre/).
 ## Where the others are ahead
 
 **Maturity.** Komga and Kavita have years of releases and large user bases.
-StashiX is at version 0.1.0, and its database schema can change between
-releases before 1.0.
+StashiX hasn't reached version 1.0, and until then its database schema can
+change between releases.
 
 ## Switching to StashiX {#switching}
 

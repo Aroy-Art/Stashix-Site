@@ -70,9 +70,8 @@ describe what you'd like to happen. A use case is more useful than a finished
 design.
 
 Check the [roadmap](https://github.com/aroy-art/stashix#todo) first: it lists
-what's already planned, such as more metadata sources and writing edits back
-to Calibre. If your idea is on
-it, a comment on why you need it helps decide what comes first.
+what's already planned. If your idea is on it, a comment on why you need it
+helps decide what comes first.
 
 ## Improve the documentation {#docs}
 
