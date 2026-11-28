@@ -72,4 +72,4 @@ must be signed off (`git commit -s`) under the
 ## License
 
 The site source and content are released under the [MIT License](LICENSE).
-Stashix itself is licensed under the AGPL-3.0.
+Stashix itself is licensed under the AGPL-3.0-or-later.

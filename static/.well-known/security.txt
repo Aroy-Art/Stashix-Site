@@ -1,4 +1,4 @@
-# Security contact for Stashix and stashix.net (RFC 9116).
+# Security contact for StashiX and stashix.net (RFC 9116).
 # Renew Expires before it passes; it must stay less than a year ahead.
 Contact: https://github.com/aroy-art/stashix/security/advisories/new
 Contact: mailto:security@stashix.net

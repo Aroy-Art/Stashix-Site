@@ -87,5 +87,7 @@
     {{ partial "shell/sidebar.html" . }}
     <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
   </div>
+  {{- /* StashiX: docs version switcher, under the scrolling tree. */}}
+  {{ partial "stashix/version-switcher.html" . }}
   <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
 </div>

@@ -130,7 +130,7 @@
 
 {{/* Every baseof template records the format in the page store before head is
 rendered, so read that instead of re-deriving it from the output-format lists. */ -}}
-{{ if and hugo.IsProduction (ne $outputFormat "print") (ne .Site.Language.Lang "xx") (or (in (slice "taxonomy" "term" "404") .Kind) .Params.noindex) -}}
+{{ if and hugo.IsProduction (ne $outputFormat "print") (ne .Site.Language.Lang "xx") (or (in (slice "taxonomy" "term" "404") .Kind) .Params.noindex .Site.Params.archived_version) -}}
 <meta name="robots" content="noindex, follow">
 {{ else if and hugo.IsProduction (ne $outputFormat "print") (ne .Site.Language.Lang "xx") -}}
 <meta name="robots" content="index, follow">
@@ -139,10 +139,11 @@ rendered, so read that instead of re-deriving it from the output-format lists. *
 {{ end -}}
 
 {{ partialCached "favicons.html" . "favicons" .Site.BaseURL }}
-{{- /* Stashix override of OINK v1.8.0 head.html. Changes from the theme:
+{{- /* StashiX override of OINK v1.8.0 head.html. Changes from the theme:
      `seo_title` front matter, when set, replaces the whole <title> (the theme
      always uses the bare site title on the home page); and above, taxonomy,
-     term and 404 pages, and pages with `noindex: true`, get noindex, with no
+     term and 404 pages, pages with `noindex: true`, and every page of an
+     archived version build (scripts/build-versions.sh), get noindex, with no
      canonical on the 404 page. Re-copy
      this file when upgrading OINK and reapply them. */ -}}
 <title>
