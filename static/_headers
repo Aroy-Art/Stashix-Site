@@ -9,7 +9,7 @@
   Cross-Origin-Opener-Policy: same-origin
   ! Access-Control-Allow-Origin
 
-# Fingerprinted by Hugo and never rewritten after the build. The /scss/
+# Fingerprinted by Hugo and never rewritten after the build. The /css/
 # stylesheets are fingerprinted too but scripts/purge-css.mjs rewrites them in
 # place under the same name, so they keep the default caching.
 /js/*

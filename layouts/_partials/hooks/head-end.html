@@ -8,7 +8,10 @@
 <link rel="preload" href="{{ printf "webfonts/%s.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>
   {{- end }}
 {{- end }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- /* Inlined rather than linked: a third render-blocking stylesheet cost a
+     round trip before first paint, for a few kB gzipped. It has no url()s,
+     so moving it into the page changes nothing it refers to. */}}
+<style>{{ $css.Content | safeCSS }}</style>
 {{- /* Link-preview image details that Hugo's built-in OpenGraph and Twitter
      templates leave out: size, type and alt text. Uses the page's first
      `images` entry (a path in static/), else site params.images. The site
