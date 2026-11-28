@@ -91,8 +91,7 @@ module:
     # Hero slides: processed into resized WebP by the landing hero partial.
     - { source: static/images/hero, target: assets/images/hero }
   hugoVersion:
-    extended: true
-    min: 0.166.0
+    min: 0.169.0
 
 # Remote downloads (the app's CHANGELOG.md for /blog/release/, GitHub stars)
 # are cached; refresh them hourly so new releases show up without clearing

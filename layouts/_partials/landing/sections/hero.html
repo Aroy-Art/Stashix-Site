@@ -56,8 +56,16 @@
       "key" "hero.media.max_width" "where" $page.Path) -}}
   {{- with $maxWidth }}{{ $heroStyle = printf "%s --td-hero-media-max: %s;" $heroStyle . }}{{ end -}}
 {{- end -}}
-{{- if and (not $slideshow) $imageLight $imageDark -}}
-  {{- $imageStyle = printf "--td-hero-image-light: url(%q); --td-hero-image-dark: url(%q);" ($imageLight | relURL) ($imageDark | relURL) -}}
+{{- if and (not $slideshow) $hasImage -}}
+  {{- $lightURL := partial "content/url.html" (dict "name" "landing" "parameter" "hero.image" "position" $page.Path "value" (printf "%v" $imageLight) "kind" "image") -}}
+  {{- $darkURL := partial "content/url.html" (dict "name" "landing" "parameter" "hero.image" "position" $page.Path "value" (printf "%v" $imageDark) "kind" "image") -}}
+  {{- if and $lightURL.valid $darkURL.valid -}}
+    {{- $lightSrc := (partial "landing/media-resolve.html" (dict "url" $lightURL "page" $page)).src -}}
+    {{- $darkSrc := (partial "landing/media-resolve.html" (dict "url" $darkURL "page" $page)).src -}}
+    {{- $imageStyle = printf "--td-hero-image-light: url(%q); --td-hero-image-dark: url(%q);" $lightSrc $darkSrc -}}
+  {{- else -}}
+    {{- $hasImage = false -}}
+  {{- end -}}
 {{- end -}}
 <section id="{{ $id }}" class="td-landing-hero{{ if $hasImage }} td-landing-hero--with-media{{ end }}{{ if eq $align "center" }} td-landing-hero--center{{ end }}{{ with $breakpoint }} td-landing-hero--hide-media-below-{{ . }}{{ end }}{{ with $hero.class }} {{ . }}{{ end }}"{{ with $heroStyle }} style="{{ . | safeCSS }}"{{ end }} aria-labelledby="{{ $id }}-title">
   <div class="td-landing-hero__glow" aria-hidden="true"></div>
@@ -94,9 +102,9 @@
       {{- with $hero.actions }}
       <div class="td-landing-hero__actions">
         {{- range $scopeIndex3, $scopeItem3 := . }}{{- $scope := printf "%s-item-%v" $scope $scopeIndex3 -}}
-          {{- $url := .url | default .href -}}
+          {{- $url := partial "landing/url.html" (dict "page" $page "value" (.url | default .href)) -}}
           {{- if $url }}
-        <a class="td-landing-button td-landing-button--{{ .style | default "ghost" }}" href="{{ $url | relLangURL }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        <a class="td-landing-button td-landing-button--{{ .style | default "ghost" }}" href="{{ $url }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>
           {{- with .icon }}<i class="{{ . }}" aria-hidden="true"></i>{{ end }}
           <span>{{ partial "landing/markdown.html" (dict "page" $page "scope" (printf "%s-hero-field-7" $scope) "value" .label) }}</span>
         </a>
@@ -110,9 +118,9 @@
       </div>
       {{- end }}
       {{- with $hero.detail }}
-      {{- $url := .url | default .href -}}
+      {{- $url := partial "landing/url.html" (dict "page" $page "value" (.url | default .href)) -}}
       <p class="td-landing-hero__detail">
-        {{- if $url }}<a href="{{ $url | relLangURL }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ else }}<span>{{ end -}}
+        {{- if $url }}<a href="{{ $url }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ else }}<span>{{ end -}}
         {{ with .icon }}<i class="{{ . }}" aria-hidden="true"></i>{{ end }}{{ partial "landing/markdown.html" (dict "page" $page "scope" (printf "%s-hero-field-9" $scope) "value" .detail) }} <span aria-hidden="true">→</span>
         {{- if $url }}</a>{{ else }}</span>{{ end -}}
       </p>

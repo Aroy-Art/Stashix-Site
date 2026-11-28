@@ -6,7 +6,7 @@
 {{- end -}}
 {{- $config := partialCached "shell/config.html" $page $page.Site.Language.Lang -}}
 <header class="td-shell-subnav d-md-none d-print-none">
-  <a class="td-shell-subnav__brand" href="{{ $page.Site.Home.RelPermalink }}" aria-label="{{ $config.brandName }} home">
+  <a class="td-shell-subnav__brand" href="{{ $page.Site.Home.RelPermalink }}" aria-label="{{ $config.brandName }} — {{ T "ui_home" }}">
     <img src="{{ $config.logoURL }}" alt="" class="td-stashix-mark" width="43" height="26">
     <svg class="td-stashix-wordmark" viewBox="0 8 168 36" height="35" width="163"
          aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">

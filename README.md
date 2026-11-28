@@ -13,8 +13,9 @@ The site is built with [Hugo](https://gohugo.io/) and the
 
 ## Run it locally
 
-You need Git, Go 1.27.3 or newer, and Hugo Extended 0.168.0. No Node.js or
-external Sass compiler is required.
+You need Git, Go 1.27.4 or newer, and Hugo 0.169.0 or newer (CI uses
+0.170.1). Any Hugo edition works: the theme's stylesheet is plain CSS, so no
+Extended build, Node.js or Sass compiler is required.
 
 ```bash
 git clone https://github.com/Aroy-Art/Stashix-Site.git
@@ -23,10 +24,9 @@ make serve
 ```
 
 Open <http://localhost:1313/>. The first run downloads the pinned OINK Hugo
-Module (`v1.4.0`).
+Module (`v1.8.0`).
 
-`make build` writes a production build to `public/`. Hugo prints a LibSass
-deprecation warning from the theme; it is expected.
+`make build` writes a production build to `public/`.
 
 ## Where things live
 

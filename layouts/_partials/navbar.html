@@ -3,7 +3,14 @@
 {{- $localSearch := partial "shell/search-enabled.html" . -}}
 {{- $landingLayout := eq .Layout "landing" -}}
 {{- $drawerMode := and (not $landingLayout) (partial "shell/chrome-enabled.html" .) (partial "shell/sidebar-enabled.html" .) -}}
-{{- $landingSurface := and (not $drawerMode) (or .IsHome $landingLayout) -}}
+{{- /* All surfaces without a sidebar render the site drawer entry: these are
+       the navbar-only surfaces with no sidebar drawer to fall back on. CSS
+       gates the button to the below-md tier, where it joins search as the
+       whole right-hand contract; the centered link tree stays at every
+       width, so the drawer only restores the full labelled hierarchy. */ -}}
+{{- $landingSurface := not $drawerMode -}}
+{{- /* The navbar owns this drawer even when the site replaces the main
+       Landing renderer with its own homepage template. */ -}}
 {{- if $landingSurface }}{{ .Page.Store.Set "hasLanding" true }}{{ end -}}
 {{- $githubStars := partial "landing/github-stars.html" . -}}
 {{- $altSite := false -}}
@@ -70,12 +77,24 @@
         </svg>
       </a>
 
+      {{- /* Center zone: the site's own content-driven menu entries, true-
+           centered in the row by the grid. When horizontal space runs tight,
+           navbar-menu.js collapses icon-bearing entries to icons first and
+           folds any remaining overflow into the trailing disclosure button. */ -}}
       <div class="td-nav-links td-nav-menu-zone">
         {{- range $index, $entry := .Site.Menus.main -}}
           {{- if ne .Identifier "github" -}}
             {{- partial "navbar-item.html" (dict "page" $ "entry" $entry "mode" "desktop" "index" $index) -}}
           {{- end -}}
         {{- end }}
+        <div class="td-nav-overflow" data-td-nav-overflow hidden>
+          <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
+            aria-haspopup="true" aria-expanded="false" aria-controls="td-nav-overflow-panel"
+            title="{{ T "ui_nav_more" }}" aria-label="{{ T "ui_nav_more" }}">
+            {{- partialCached "shell/icon.html" "ellipsis" "navbar-more" -}}
+          </button>
+          <div class="td-nav-menu__panel td-nav-overflow__panel" id="td-nav-overflow-panel" data-td-nav-overflow-panel hidden></div>
+        </div>
       </div>
 
       <div class="td-nav-links td-nav-util-zone">
@@ -102,10 +121,10 @@
             {{- else }}
             {{- $url := strings.TrimSuffix "/" (.url | default "") }}
             {{- $isActive := or (eq .version $.Site.Params.version) (eq (strings.TrimSuffix "/" $.Site.BaseURL) $url) }}
-            {{- $path := cond (and $.Site.Params.version_menu_pagelinks (ne .pagelinks false)) $.RelPermalink "" }}
-            {{- if $url }}
+            {{- $href := partial "content/version-url.html" (dict "page" $ "entry" .) }}
+            {{- if $href }}
             <a class="td-nav-hover-menu__option{{ if $isActive }} td-is-active{{ end }}"
-              {{- if $isActive }} aria-current="page"{{ end }} href="{{ $url }}{{ $path }}">{{ .name | default .version | markdownify }}</a>
+              {{- if $isActive }} aria-current="page"{{ end }} href="{{ $href }}">{{ .name | default .version | markdownify }}</a>
             {{- else }}
             <span class="td-nav-hover-menu__option td-is-disabled">{{ .name | default .version | markdownify }}</span>
             {{- end }}
@@ -129,6 +148,8 @@
         </a>
         {{- end }}
         {{- if $drawerMode }}
+        {{- /* The one width-gated control: below md the sidebar becomes a
+             drawer, and this opens it. Navbar-only pages use the site drawer below. */ -}}
         <button class="td-nav-util td-site-nav__menu-toggle" type="button" data-td-shell-drawer-open
           title="{{ T "ui_drawer_open" }}" aria-label="{{ T "ui_drawer_open" }}"
           aria-controls="td-shell-sidebar" aria-expanded="false">
@@ -165,6 +186,10 @@
     {{- end }}
     {{- with $altSite }}
     <a class="td-site-nav__menu-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-language" aria-hidden="true"></i><span>{{ .label }}</span></a>
+    {{- end }}
+    {{ partial "language-selector.html" (dict "page" $ "mode" "list") }}
+    {{- with .Site.Params.versions }}
+      {{ partial "navbar-version-selector.html" (dict "page" $) }}
     {{- end }}
     {{- with $config.projectRepo }}
     <a class="td-site-nav__menu-link" href="{{ . }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub{{ with $githubStars }} · {{ . }}{{ end }}</span></a>
