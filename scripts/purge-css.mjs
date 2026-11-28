@@ -48,10 +48,40 @@ function protectSelectorLists(css) {
   return ast.toString();
 }
 
+// The theme ships the styles of every preset (ink, github, news, …), but a
+// page only ever wears the presets its HTML names in data-td-preset (the site
+// offers one, ink). Drop selectors that need any other preset; a rule whose
+// selectors all do goes entirely.
+const PRESET = /\[data-td-preset=['"]?([\w-]+)['"]?\]/g;
+
+function dropUnusedPresets(css, used) {
+  const ast = postcss.parse(css);
+  ast.walkRules((rule) => {
+    if (rule.parent?.type === 'atrule' && /keyframes$/.test(rule.parent.name)) return;
+    const keep = rule.selectors.filter((selector) =>
+      [...selector.matchAll(PRESET)].every(([, name]) => used.has(name)),
+    );
+    if (keep.length === 0) rule.remove();
+    else if (keep.length < rule.selectors.length) rule.selectors = keep;
+  });
+  ast.walkAtRules((at) => {
+    if (at.nodes && at.nodes.length === 0) at.remove();
+  });
+  return ast.toString();
+}
+
 const files = await walk(root);
 const html = files.filter((f) => f.endsWith('.html'));
 const js = files.filter((f) => f.endsWith('.js'));
 const cssFiles = files.filter((f) => f.endsWith('.css'));
+
+const usedPresets = new Set();
+for (const file of html) {
+  const text = await readFile(file, 'utf8');
+  for (const [, name] of text.matchAll(/data-td-preset=["']?([\w-]+)/g)) {
+    usedPresets.add(name);
+  }
+}
 
 const originals = new Map();
 const attributeNames = new Set();
@@ -66,7 +96,9 @@ for (const file of cssFiles) {
 const results = await new PurgeCSS().purge({
   content: [...html, ...js],
   css: cssFiles.map((file) => ({
-    raw: protectSelectorLists(originals.get(file)),
+    raw: protectSelectorLists(
+      dropUnusedPresets(originals.get(file), usedPresets),
+    ),
   })),
   // Keep @font-face, @keyframes and custom properties: they are cheap and
   // referenced indirectly (font-family names, animation names, var()).
