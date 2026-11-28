@@ -14,11 +14,13 @@ cascade:
   footer_style: slim
 ---
 
-Start with Get Started if Stashix is new to you. The Admin Guide covers
-running the server, the Reference lists every setting, and Contributing
+Start with Get Started if Stashix is new to you. The User Guide covers
+reading, collections and reading apps, the Admin Guide covers running the
+server, the Reference lists every setting, and Contributing
 explains how to help or report a security issue.
 
 - [Get Started](/docs/get-started/)
+- [User Guide](/docs/user-guide/)
 - [Admin Guide](/docs/admin-guide/)
 - [Reference](/docs/reference/)
 - [Contributing](/docs/contributing/)
