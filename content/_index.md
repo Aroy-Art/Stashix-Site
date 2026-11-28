@@ -1,5 +1,5 @@
 ---
 title: Stashix
-seo_title: Stashix – Self-hosted comic & manga library
-description: Free, open-source, self-hosted comic and manga library. Read CBZ, CBR and CB7 in your browser, plus PDF and EPUB as page images, with automatic metadata matching.
+seo_title: Stashix – Self-hosted comic, manga & ebook library
+description: Free, open-source, self-hosted library for comics, manga and ebooks. Read in your browser, follow Calibre, and sync with KOReader, Kobo and OPDS apps.
 ---

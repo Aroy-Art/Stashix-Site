@@ -4,7 +4,7 @@ hero:
   align: start
   title_lines:
     - "Ready to start your next reading binge?"
-  lead: Self-hosted comic and manga library. CBZ, CBR and CB7, plus PDF and EPUB as page images — an in-browser reader, automatic metadata matching, full-text search, and folder watching. Your collection, your server.
+  lead: Self-hosted library for comics, manga and ebooks. Read CBZ, CBR, EPUB, PDF, MOBI and more in your browser, follow your Calibre library, and sync progress with KOReader, Kobo and OPDS apps. Your collection, your server.
   actions:
     - { label: Get started, url: docs/get-started/, icon: fa-solid fa-rocket, style: primary }
     - { label: View on GitHub, url: "https://github.com/aroy-art/stashix", icon: fa-brands fa-github, style: ghost, external: true }
@@ -20,35 +20,44 @@ metrics:
   class: sx-band
   columns: 4
   items:
-    - { value: 3, label: Comic formats, desc: "CBZ&nbsp;· CBR&nbsp;· CB7<br>(PDF&nbsp;· EPUB shown as page images)" }
-    - { value: 2, label: Metadata schemas, desc: "ComicInfo.xml&nbsp;· MetronInfo.xml, matched against Metron&nbsp;· Comic&nbsp;Vine&nbsp;· GCD" }
+    - { value: 10, label: File formats, desc: "CBZ&nbsp;· CBR&nbsp;· CB7&nbsp;· EPUB&nbsp;· PDF<br>MOBI&nbsp;· AZW3&nbsp;· AZW&nbsp;· FB2&nbsp;· FBZ" }
+    - { value: 3, label: Ways to sync, desc: "OPDS&nbsp;1.2 and 2.0&nbsp;· KOReader&nbsp;· Kobo" }
     - { value: 5, suffix: s, label: To auto-import, desc: new files in watched folders }
     - { value: 100, suffix: "%", label: Free & open source, desc: AGPL-3.0 }
 
 cards:
   eyebrow: Features
   title: Everything your shelf needs
-  desc: A reader, metadata, search and sharing for comics and manga.
+  desc: Readers, metadata, sync and sharing for comics, manga and ebooks.
   class: sx-features
   columns: 3
   items:
     - title: Read in the browser
-      desc: A built-in reader for comics and manga. Your place is saved on every page.
+      desc: A page reader for comics and manga, and a text reader for EPUB, PDF, MOBI, AZW3 and FB2 with highlights, notes, bookmarks and read aloud.
       icon: fa-solid fa-book-open
-    - title: Folder watching
-      desc: Drop a file into a watched folder and it shows up in your library on its own.
-      icon: fa-solid fa-eye
+    - title: Sync your e-reader
+      desc: Kobo eReaders sync books, progress and shelves. KOReader syncs progress. OPDS apps such as Panels, Chunky and Thorium browse and download.
+      icon: fa-solid fa-tablet-screen-button
+    - title: Calibre libraries
+      desc: Point a library at your Calibre folder. Books, covers, series, custom columns and notes follow Calibre on every change.
+      icon: fa-solid fa-book-bookmark
+    - title: Collections
+      desc: Gather books and whole series into ordered collections. Share them, download them as a ZIP, or see them as shelves on your Kobo.
+      icon: fa-solid fa-layer-group
     - title: Series & issue matching
       desc: Identifies every series and issue against Metron, Comic Vine and GCD, then fills in credits, summaries and story arcs. Unclear matches wait in a review queue.
       icon: fa-solid fa-tags
-    - title: Full-text search
-      desc: Search titles, series and publishers across the whole library.
+    - title: Search that forgives typos
+      desc: Search titles, series, publishers and collections, find books by ISBN, and search inside EPUB and PDF books.
       icon: fa-solid fa-magnifying-glass
+    - title: Folder watching
+      desc: Drop a file into a watched folder and it shows up in your library on its own.
+      icon: fa-solid fa-eye
     - title: Users & age-gates
-      desc: Admin and user roles with per-library permissions and age ratings.
+      desc: Admin and user roles with per-library permissions, download rights and age ratings.
       icon: fa-solid fa-user-shield
     - title: Install it like an app
-      desc: A progressive web app you can add to your Android home screen.
+      desc: A progressive web app for your home screen, with a data saver for slow connections.
       icon: fa-solid fa-mobile-screen
 
 command-box:
@@ -64,7 +73,7 @@ command-box:
 cta:
   class: sx-cta
   title: Start your next reading binge
-  desc: Self-hosted, free and open source. Bring your own CBZ, CBR or CB7 collection.
+  desc: Self-hosted, free and open source. Bring your own comics, manga and ebooks.
   actions:
     - { label: Get started, url: docs/get-started/, icon: fa-solid fa-rocket, style: primary }
     - { label: View on GitHub, url: "https://github.com/aroy-art/stashix", icon: fa-brands fa-github, style: ghost, external: true }
