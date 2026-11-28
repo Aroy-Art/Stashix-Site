@@ -36,6 +36,22 @@
   --td-heading-emphasis-font-family: var(--td-heading-font-family);
 }
 
+/* OINK 1.6 also gave ink blog and book pages a drop cap on the first
+   paragraph. Release pages open with a link, where it looks broken, and the
+   site never had one: keep the first letter plain. Same selector as the
+   theme's rule, so it wins on order. */
+[data-td-preset='ink'] :is(
+  .td-page:is(.td-blog, .td-book) .td-content,
+  .td-section.td-book .td-content:has(> .td-page-heading .td-book-number):not(:has(> .td-section-index))
+) > p:first-of-type:not(:lang(ar), :lang(fa), :lang(he), :lang(hi), :lang(bn))::first-letter {
+  float: none;
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
 /* ── Light ───────────────────────────────────────────────────────────────── */
 [data-td-preset='ink'] {
   --bs-body-bg:        oklch(95.5% 0.018 85);
