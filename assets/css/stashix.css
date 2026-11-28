@@ -36,6 +36,32 @@
   --td-heading-emphasis-font-family: var(--td-heading-font-family);
 }
 
+/* OINK 1.6 also wrote ink's docs headings by hand: text weight, italic
+   sections, an ink-bleed shadow, gold on dark paper and a fading brush
+   stroke over each section. Put back the headings the site had: upright,
+   semi-bold, tight, with a solid rule over each section. */
+[data-td-preset='ink'] .td-content :is(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6),
+[data-td-preset='ink'][data-bs-theme='dark'] .td-content :is(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6) {
+  color: var(--bs-emphasis-color);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-shadow: none;
+}
+[data-td-preset='ink'] .td-content .td-page-heading > :is(h1, .h1) {
+  font-weight: 600;
+}
+[data-td-preset='ink'] .td-content :is(h2, .h2, h3, .h3) {
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+[data-td-preset='ink'] .td-content > :is(h2, .h2),
+[data-td-preset='ink'] .td-content > :is(h2, .h2):dir(rtl) {
+  padding-block-start: 0.8rem;
+  border-top: 2px solid var(--bs-emphasis-color);
+  background: none;
+}
+
 /* OINK 1.6 also gave ink blog and book pages a drop cap on the first
    paragraph. Release pages open with a link, where it looks broken, and the
    site never had one: keep the first letter plain. Same selector as the
