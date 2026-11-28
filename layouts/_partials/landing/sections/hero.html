@@ -140,9 +140,12 @@
       {{- if reflect.IsMap $slide }}{{ $src = $slide.src }}{{ $alt = $slide.alt | default "" }}{{ end }}
       {{- /* static/images/hero is also mounted into assets/ (hugo.yaml) so the
              slides ship as resized WebP; the PNGs stay public for og:image. */ -}}
+      {{- /* The media column tops out near 640px wide (phones: the page width
+             less its gutters), so offer sizes around that and say so in
+             `sizes`; 1440 covers it on 2x screens. */ -}}
       {{- with $img := resources.Get $src }}
         {{- $srcset := slice }}
-        {{- range $w := slice 640 960 1280 1920 }}
+        {{- range $w := slice 480 640 800 960 1280 1440 }}
           {{- if le $w $img.Width }}
             {{- $r := $img.Process (printf "resize %dx webp q80 photo" $w) }}
             {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $w) }}
@@ -151,11 +154,11 @@
         {{- $fallback := $img.Process "resize 960x webp q80 photo" }}
       <img src="{{ $fallback.RelPermalink }}"
            srcset="{{ delimit $srcset ", " }}"
-           sizes="(max-width: 900px) 100vw, 55vw"
+           sizes="(max-width: 900px) calc(100vw - 26px), min(50vw, 640px)"
            width="{{ $img.Width }}" height="{{ $img.Height }}"
            class="td-hero-slide{{ if eq $idx 0 }} td-hero-slide--active{{ end }}"
            alt="{{ $alt }}"
-           {{ if eq $idx 0 }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+           {{ if eq $idx 0 }}fetchpriority="high"{{ else }}loading="lazy" fetchpriority="low"{{ end }}>
       {{- else }}
       <img src="{{ $src | relURL }}"
            class="td-hero-slide{{ if eq $idx 0 }} td-hero-slide--active{{ end }}"
