@@ -12,11 +12,18 @@ menus:
       icon: fa-solid fa-handshake-angle
 ---
 
-StashiX is free software under the
+Thank you! If you're reading this, you probably enjoy StashiX and want to
+help it grow, and that means a lot. StashiX is free software under the
 [GNU AGPL v3 or later](https://github.com/aroy-art/stashix/blob/main/LICENSE),
 and help of any size is welcome. You don't need to write code: at this early
 stage, using StashiX and telling us where it falls short helps the most. For
 a short overview, read [how you can help](/blog/post/how-to-help/).
+
+## Spread the word {#share}
+
+The easiest way to help is to tell people. Star the
+[repository](https://github.com/aroy-art/stashix), and tell anyone who keeps
+a comic, manga or ebook collection about StashiX.
 
 ## Ways to help {#ways}
 
@@ -174,11 +181,6 @@ git commit -s
 
 By contributing, you agree that your work is released under the
 [AGPL v3 or later](https://github.com/aroy-art/stashix/blob/main/LICENSE).
-
-## Spread the word {#share}
-
-Star the [repository](https://github.com/aroy-art/stashix) and tell people
-who keep a comic or manga collection about StashiX.
 
 - [Reporting security issues](security/): how to report a vulnerability privately.
 {.cards}
