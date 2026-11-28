@@ -14,14 +14,16 @@ Stashix reads the following file types:
 | Comic Book ZIP | `.cbz` | Most common; ZIP archive of images |
 | Comic Book RAR | `.cbr` | RAR archive of images |
 | Comic Book 7-Zip | `.cb7` | 7-Zip archive of images |
-| EPUB | `.epub` | Image-based EPUBs, such as manga (see below) |
-| PDF | `.pdf` | Pages shown as images (see below) |
+| EPUB | `.epub` | Text ebooks and image-based EPUBs such as manga |
+| PDF | `.pdf` | Text PDFs and scanned comics |
+| Mobipocket / Kindle | `.mobi`, `.azw3`, `.azw` | Text ebooks (DRM-free) |
+| FictionBook | `.fb2`, `.fbz`, `.fb2.zip` | Text ebooks |
 
 All other extensions are silently ignored. Files are matched case-insensitively (`.CBZ` and `.cbz` are equivalent).
 
-**EPUB support is image-only.** Stashix opens an EPUB like a `.cbz`: the images inside become its pages and the chapter text is ignored. Fixed-layout manga and comic EPUBs read normally. Text ebooks such as novels are imported into the library, but the reader shows only their images (often just the cover). A reader for text EPUBs is not available yet.
+**Each file opens in the reader that suits it.** Comic archives and EPUBs or PDFs made of page images open in the page reader. Text EPUBs and PDFs, MOBI, AZW3, AZW and FB2 open in the text reader, which reflows the text and supports highlights, notes, bookmarks, search and read aloud. Stashix tells text PDFs from scanned ones on its own; to override its choice for one book, set **Reader** in the book's edit dialog. See [the User Guide](/docs/user-guide/#readers).
 
-**PDF support is image-only too.** Each PDF page is rendered as an image, so comics in PDF read normally, but text can't be selected, searched or copied in the reader. A full PDF reader is in progress.
+Libraries are either **comics** or **books** libraries, picked when you add them. The kind sets how a book opens when its file doesn't make that clear, the labels (issues or books), which libraries the Comics/Books switcher shows, and, for books libraries, that EPUB and OPF metadata is read. Any format works in either. To follow a Calibre library instead of scanning a folder, see [Calibre libraries](/docs/admin-guide/calibre/).
 
 ---
 
@@ -40,6 +42,7 @@ Each new or modified file is parsed concurrently (up to 16 at a time). Parsing e
 - Embedded `MetronInfo.xml` or `ComicInfo.xml` from ZIP/RAR/7z archives
 - Sidecars `<filename>.MetronInfo.xml` and `<filename>.ComicInfo.xml` placed next to the file (take highest precedence; an older single `<filename>.xml` is still read)
 - PDF info-dict fields (title, author, creation date) for `.pdf` files
+- In books libraries, the metadata inside each EPUB, and a Calibre `metadata.opf` next to the book (see [Calibre folders in a normal library](/docs/admin-guide/calibre/#folder-libraries))
 - Filename heuristics for anything not covered by embedded metadata
 
 Files whose path and modification time have not changed since the last scan are skipped entirely.

@@ -19,24 +19,32 @@ shelf you can read from any browser on your network.
 
 ## What you get {#features}
 
-- **A reader in the browser.** Open a comic or manga and start reading. Your
-  place is saved per user, so you can pick up on another device.
+- **Readers in the browser.** A page reader for comics and manga, and a text
+  reader for ebooks with highlights, notes, bookmarks and read aloud. Your
+  place is saved per user, so you can pick up on another device. See the
+  [User Guide](/docs/user-guide/).
+- **Reading apps and e-readers.** OPDS 1.2 and 2.0 catalogs, a KOReader sync
+  server, and Kobo sync with books, progress and shelves. See
+  [reading apps and sync](/docs/user-guide/reading-apps/).
+- **Calibre libraries.** Point a library at a Calibre folder and it follows
+  `metadata.db`. See [Calibre libraries](/docs/admin-guide/calibre/).
+- **Collections** of books and whole series, in your own order, shared or
+  private. See [Collections](/docs/user-guide/collections/).
 - **A library that keeps itself up to date.** Stashix
   [watches your folders](/docs/admin-guide/scanner/how-it-works/#folder-watching)
   and imports new files a few seconds after they land.
 - **Metadata from your files.** Series, issue numbers, creators and publishers
   come from `ComicInfo.xml`, `MetronInfo.xml`, sidecar files and filenames.
   See [how to organise your folders](/docs/admin-guide/scanner/file-structure/).
-- **Full-text search** across titles, series and publishers.
+- **Search** across titles, series, publishers and collections that
+  tolerates typos, finds books by ISBN, and looks inside EPUB and PDF books.
 - **Accounts for the household.** Admin and user roles, per-library
   permissions and age-gates for younger readers.
 - **Installable on your phone** as a progressive web app on Android.
 
-Stashix reads `.cbz`, `.cbr`, `.cb7`, `.pdf` and `.epub` files. Anything else
-in a library folder is ignored. PDF pages are shown as images, without
-selectable text. EPUBs are shown as their images, so they work for manga and
-comics but not yet for text ebooks such as novels; see
-[supported formats](/docs/admin-guide/scanner/how-it-works/#supported-formats).
+Stashix reads `.cbz`, `.cbr`, `.cb7`, `.epub`, `.pdf`, `.mobi`, `.azw3`,
+`.azw`, `.fb2` and `.fbz` files. Anything else in a library folder is ignored.
+See [supported formats](/docs/admin-guide/scanner/how-it-works/#supported-formats).
 
 ## How it fits together {#overview}
 

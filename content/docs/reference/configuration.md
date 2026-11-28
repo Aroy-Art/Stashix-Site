@@ -70,6 +70,8 @@ These configure the bundled PostgreSQL container. Compose builds
 | `THUMBNAIL_DIR` | `DATA_DIR/thumbnails` | Cover thumbnails extracted from your files. |
 | `IMAGE_CACHE_DIR` | `DATA_DIR/cache/images/resized` | Resized and WebP cover images. |
 | `METADATA_IMAGE_DIR` | `DATA_DIR/cache/images/metadata` | Images from metadata sources. |
+| `PAGE_CACHE_DIR` | `DATA_DIR/cache/pages` | Rendered PDF pages, so reopening a book doesn't render them again. Pages unused for 14 days are deleted. |
+| `CALIBRE_CACHE_DIR` | `DATA_DIR/cache/calibre` | Copies of Calibre's `metadata.db` that Stashix reads. See [Calibre libraries](/docs/admin-guide/calibre/#sync). |
 
 All of these are created on start. Covers are extracted again on the next
 scan if the folders are lost, but keep them on a persistent volume to avoid
@@ -84,11 +86,17 @@ the rescan.
 
 Prometheus metrics are served on a separate port, `9568`, at `/metrics`. See [Monitoring](/docs/admin-guide/monitoring/).
 
+## Sync {#sync}
+
+| Variable | Default | What it does |
+|---|---|---|
+| `KOBO_PROXY` | on | Kobo sync passes the device's other store calls (the shop, wishlists, books bought from Kobo) on to Kobo. Set to `false` to answer them empty instead. See [Kobo eReaders](/docs/user-guide/reading-apps/#kobo). |
+
 ## Settings Compose doesn't pass through {#compose}
 
 The Compose file forwards only the variables it uses, and it pins `PORT` to
 `4000` and `DATA_DIR` to `/data`. To use `POOL_SIZE`, `ECTO_IPV6`,
-`DNS_CLUSTER_QUERY` or the individual storage folders, add them to the
+`DNS_CLUSTER_QUERY`, `KOBO_PROXY` or the individual storage folders, add them to the
 `environment` block of the `stashix` service:
 
 ```yaml
