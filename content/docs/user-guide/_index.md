@@ -1,6 +1,6 @@
 ---
 title: User Guide
-description: Read comics and ebooks in Stashix, gather them into collections, and sync your place with KOReader, Kobo and OPDS reading apps.
+description: Read comics and ebooks in StashiX, gather them into collections, and sync your place with KOReader, Kobo and OPDS reading apps.
 weight: 22
 icon: fa-solid fa-book-open-reader
 menus:
@@ -12,12 +12,12 @@ menus:
       icon: fa-solid fa-book-open-reader
 ---
 
-Everything a reader does once an admin has set Stashix up: reading in the
+Everything a reader does once an admin has set StashiX up: reading in the
 browser, keeping collections, and reading on other devices.
 
 ## Two readers {#readers}
 
-Stashix opens each book in the reader that suits it.
+StashiX opens each book in the reader that suits it.
 
 - **The page reader** is for comics and manga: `.cbz`, `.cbr`, `.cb7`, and
   EPUBs and PDFs that are made of page images. It has a webtoon (long-strip)
@@ -27,7 +27,7 @@ Stashix opens each book in the reader that suits it.
   <kbd>Ctrl</kbd> + mouse wheel), follow links inside the book, and listen to
   it with **read aloud**.
 
-Stashix decides which reader a file needs when it imports it, and detects
+StashiX decides which reader a file needs when it imports it, and detects
 PDFs that hold text rather than scanned pages. If it gets a book wrong, set
 **Reader** in the book's edit dialog to *Comic reader (pages)* or *Text
 reader*.
@@ -70,7 +70,7 @@ Under **Settings → UI**:
 - **Language.** *Automatic* follows your browser. The choice is saved to your
   account, so it follows you to other devices. Dates and numbers follow the
   language too.
-- **Data saver.** Stops Stashix loading things ahead of time, such as the
+- **Data saver.** Stops StashiX loading things ahead of time, such as the
   next pages in the reader, covers on hover and series cover fans. Useful on
   slow or metered connections.
 - **Collections on the home page** and **Collections in the sidebar.** Show

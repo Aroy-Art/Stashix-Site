@@ -1,4 +1,4 @@
-title: &siteTitle Stashix
+title: &siteTitle StashiX
 baseURL: https://stashix.net/
 defaultContentLanguage: en
 # Page lastmod comes from the last commit touching each file (CI checks out
@@ -44,7 +44,7 @@ outputs:
 params:
   offline_search: true
   copyright:
-    authors: Stashix contributors
+    authors: StashiX contributors
     from_year: 2024
   footer_center_info: ''
   ui:
@@ -70,7 +70,7 @@ params:
   # their own `images` front matter. Generated at build time from the home
   # hero screenshot by layouts/_partials/hooks/head-end.html.
   images: [images/og/stashix.jpg]
-  images_alt: Stashix home screen with a continue-reading banner and rows of comic covers
+  images_alt: StashiX home screen with a continue-reading banner and rows of comic covers
 
   stashix:
     # Site-wide notice at the top of every page (layouts/_partials/version-banner.html).
@@ -78,7 +78,7 @@ params:
     # one see the new one; remove the block to hide the notice.
     notice:
       id: early-software-1
-      text: '**Stashix is early software.** Expect bugs, and back up your database before upgrading.'
+      text: '**StashiX is early software.** Expect bugs, and back up your database before upgrading.'
       link_text: Here's how you can help
       link: /blog/post/how-to-help/
 

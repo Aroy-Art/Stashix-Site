@@ -1,12 +1,12 @@
 ---
 title: Calibre Libraries
-seo_title: Use a Calibre library with Stashix
-description: Point a Stashix library at a Calibre library folder. Books, formats, covers, series, custom columns and notes follow Calibre on every change.
+seo_title: Use a Calibre library with StashiX
+description: Point a StashiX library at a Calibre library folder. Books, formats, covers, series, custom columns and notes follow Calibre on every change.
 weight: 15
 ---
 
 Keep managing your ebooks in [Calibre](https://calibre-ebook.com) and read
-them with Stashix. A Calibre library in Stashix is filled from Calibre's
+them with StashiX. A Calibre library in StashiX is filled from Calibre's
 `metadata.db` instead of a folder scan, and it follows every change you make
 in Calibre.
 
@@ -17,7 +17,7 @@ in Calibre.
    [Configuration](/docs/reference/configuration/#required)).
 2. In the setup wizard or under **Admin → Libraries**, add a library and pick
    that folder.
-3. Stashix sees the `metadata.db` and ticks **Calibre library**. Leave it
+3. StashiX sees the `metadata.db` and ticks **Calibre library**. Leave it
    ticked and save.
 
 The first sync imports every book with its metadata and cover. **Admin →
@@ -26,7 +26,7 @@ Libraries** shows its sync status, with **Sync now** and **Full resync**
 
 ## What comes from Calibre {#fields}
 
-| In Calibre | In Stashix |
+| In Calibre | In StashiX |
 |---|---|
 | Books and their formats | One book with every format. It opens in the best one, and readers switch formats from the **View** menu. |
 | Title, sort title, authors, publisher, tags, languages, rating, comments | The same fields on the book page |
@@ -37,31 +37,31 @@ Libraries** shows its sync status, with **Sync now** and **Full resync**
 | Custom columns | Shown on the book page and searchable |
 | Author and series notes | Author bio and links, series summary |
 
-Calibre owns these fields. They are read-only in Stashix's edit dialogs, and
+Calibre owns these fields. They are read-only in StashiX's edit dialogs, and
 every sync brings Calibre's value back. Change them in Calibre.
 
 ## Read status from Calibre {#read-status}
 
 A Calibre library can feed one user's reading progress. Under **Admin →
-Libraries**, open the library's settings and pick the **User**. Stashix then
+Libraries**, open the library's settings and pick the **User**. StashiX then
 takes how far Calibre's own viewer got, and optionally a **Column**:
 
 - a **yes/no** column marks books as read;
 - a **number** column sets how far, in percent.
 
 Calibre only ever moves that user's progress forward, so reading further in
-Stashix is never undone by a sync.
+StashiX is never undone by a sync.
 
 ## How syncing works {#sync}
 
-- **Stashix never writes into a Calibre library folder.** No metadata is
+- **StashiX never writes into a Calibre library folder.** No metadata is
   written to its files, folder scans skip it, and automatic metadata matching
   leaves it alone.
-- **It reads a copy.** On each change Stashix copies `metadata.db` into
+- **It reads a copy.** On each change StashiX copies `metadata.db` into
   `CALIBRE_CACHE_DIR` (`DATA_DIR/cache/calibre`), checks the copy is
   complete, and reads that. Calibre (or rsync) can write the database at the
   same time without harm.
-- **It follows changes.** Stashix watches `metadata.db` and syncs shortly
+- **It follows changes.** StashiX watches `metadata.db` and syncs shortly
   after it changes, with a regular check as a fallback where file watching
   doesn't work, such as some network shares.
 - **Only changes are written.** Each sync compares every book with what it
@@ -72,7 +72,7 @@ an rsync, show up as missing on the **Health** page and come back on their
 own once they arrive.
 
 > [!NOTE]
-> Writing edits from Stashix back into Calibre is planned, but not in this
+> Writing edits from StashiX back into Calibre is planned, but not in this
 > release. Until then, Calibre is where metadata is edited.
 
 ## Calibre folders in a normal library {#folder-libraries}

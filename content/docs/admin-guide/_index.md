@@ -1,6 +1,6 @@
 ---
 title: Admin Guide
-description: Run and maintain a Stashix server, from how the scanner imports your comics to laying out library folders so series match.
+description: Run and maintain a StashiX server, from how the scanner imports your comics to laying out library folders so series match.
 weight: 25
 icon: fa-solid fa-screwdriver-wrench
 menus:
@@ -12,8 +12,8 @@ menus:
       icon: fa-solid fa-screwdriver-wrench
 ---
 
-Run and maintain a Stashix server once it is installed. Start with the
-[scanner](scanner/): how Stashix finds your files, reads their metadata and
+Run and maintain a StashiX server once it is installed. Start with the
+[scanner](scanner/): how StashiX finds your files, reads their metadata and
 keeps the library in step with your folders, and how to lay out those folders
 so books group into the right series.
 

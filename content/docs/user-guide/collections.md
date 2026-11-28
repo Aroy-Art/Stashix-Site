@@ -1,6 +1,6 @@
 ---
 title: Collections
-seo_title: Collections of books and series in Stashix
+seo_title: Collections of books and series in StashiX
 description: Gather books and whole series into ordered collections, share them, download them, and see them as shelves on a Kobo.
 weight: 10
 ---
@@ -63,6 +63,6 @@ you may download, in one ZIP file.
   [OPDS](/docs/user-guide/reading-apps/#opds).
 - **Kobo eReaders** show each collection as a shelf, with the books the
   device has. Shelves you make or change on the Kobo change the collection
-  in Stashix too. See [Kobo](/docs/user-guide/reading-apps/#kobo).
+  in StashiX too. See [Kobo](/docs/user-guide/reading-apps/#kobo).
 - **The REST API** lists collections and adds, removes and moves entries.
   Its reference is at `/api/schema/ui/scalar` on your server.

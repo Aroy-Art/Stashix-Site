@@ -1,12 +1,12 @@
 ---
 title: Reading Apps and Sync
 linkTitle: Reading apps & sync
-seo_title: Read Stashix on KOReader, Kobo and OPDS apps
-description: Connect OPDS reading apps, KOReader and Kobo eReaders to Stashix, and keep your reading position in step across all of them.
+seo_title: Read StashiX on KOReader, Kobo and OPDS apps
+description: Connect OPDS reading apps, KOReader and Kobo eReaders to StashiX, and keep your reading position in step across all of them.
 weight: 20
 ---
 
-Stashix is more than a browser reader. Reading apps and e-readers can browse
+StashiX is more than a browser reader. Reading apps and e-readers can browse
 your library, download books and sync your place:
 
 | App or device | Browse and download | Reading position | Shelves |
@@ -35,13 +35,13 @@ Make one per app or device. Each password shows when it was last used, and
 need below, already filled in with your server's name.
 
 > [!NOTE]
-> Stashix builds these addresses from `PHX_HOST`. If they show the wrong
+> StashiX builds these addresses from `PHX_HOST`. If they show the wrong
 > host name, set `PHX_HOST` to the name your devices use to reach the server.
 > See [Configuration](/docs/reference/configuration/#recommended).
 
 ## OPDS catalogs {#opds}
 
-OPDS is the catalog format most reading apps understand. Stashix serves two
+OPDS is the catalog format most reading apps understand. StashiX serves two
 versions:
 
 | Catalog | Address | For |
@@ -60,11 +60,11 @@ an app password. The catalog has:
   downloading the whole file.
 
 A book with several formats lists its best one first. Apps that support OPDS
-progression sync your reading position with Stashix.
+progression sync your reading position with StashiX.
 
 ## KOReader {#koreader}
 
-KOReader syncs reading position with Stashix's built-in sync server.
+KOReader syncs reading position with StashiX's built-in sync server.
 
 1. In KOReader, open a book, then **Tools → Progress sync**.
 2. Choose **Custom sync server** and enter
@@ -73,7 +73,7 @@ KOReader syncs reading position with Stashix's built-in sync server.
 
 Download books through the OPDS catalog (in KOReader's file browser, under
 **OPDS catalog**) or copy them onto the device yourself; either way they sync.
-Stashix recognises each book by KOReader's default **Binary** document
+StashiX recognises each book by KOReader's default **Binary** document
 matching, so keep that setting.
 
 > [!NOTE]
@@ -82,7 +82,7 @@ matching, so keep that setting.
 
 ## Kobo eReaders {#kobo}
 
-A Kobo can sync with Stashix the way it syncs with the Kobo store: books,
+A Kobo can sync with StashiX the way it syncs with the Kobo store: books,
 reading position and shelves, over Wi-Fi.
 
 1. [Make an app password](#app-passwords) for the Kobo. Under the new
@@ -107,14 +107,14 @@ What the Kobo gets:
   the Kobo's own flavour of EPUB; fixed-layout EPUBs go as they are. Each
   sync sends only what was added, changed or removed since the last one.
 - **Your reading position**, both ways. Progress from the Kobo goes to
-  Stashix, and progress from the browser or other apps goes to the Kobo on
+  StashiX, and progress from the browser or other apps goes to the Kobo on
   its next sync.
 - **Your collections as shelves**, with the books the Kobo has. Making,
-  renaming or filling a shelf on the Kobo changes the collection in Stashix.
+  renaming or filling a shelf on the Kobo changes the collection in StashiX.
 
-Your Kobo account keeps working. Stashix passes the device's store calls on to
+Your Kobo account keeps working. StashiX passes the device's store calls on to
 Kobo, so the shop, your wishlist and books you bought from Kobo still sync
-alongside your Stashix books.
+alongside your StashiX books.
 
 > [!WARNING]
 > The app password is part of the Kobo address. Anyone who sees that address
@@ -122,8 +122,8 @@ alongside your Stashix books.
 > cuts the Kobo off.
 
 {{< details summary="Run Kobo sync without the Kobo store" >}}
-An admin can stop Stashix passing calls on to Kobo by setting
-`KOBO_PROXY=false`. The device then syncs only with Stashix: the Kobo shop
+An admin can stop StashiX passing calls on to Kobo by setting
+`KOBO_PROXY=false`. The device then syncs only with StashiX: the Kobo shop
 stays empty and books bought from Kobo don't sync. See
 [Configuration](/docs/reference/configuration/#sync).
 {{< /details >}}

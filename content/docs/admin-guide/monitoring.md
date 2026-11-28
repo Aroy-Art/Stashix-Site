@@ -4,7 +4,7 @@ description: Prometheus metrics, Grafana queries, and the log lines that point a
 weight: 20
 ---
 
-Stashix serves [Prometheus](https://prometheus.io/) metrics on a separate port, apart from the web interface.
+StashiX serves [Prometheus](https://prometheus.io/) metrics on a separate port, apart from the web interface.
 
 ## Endpoint
 
@@ -128,7 +128,7 @@ Clicks, renders and other updates are logged only when they take longer than 200
 
 ### Long-poll fallback
 
-Stashix logs a warning each time a browser connects with long polling instead of a WebSocket:
+StashiX logs a warning each time a browser connects with long polling instead of a WebSocket:
 
 ```
 [warning] LiveView client fell back to long polling user_socket=StashixWeb.UserSocket result=:ok

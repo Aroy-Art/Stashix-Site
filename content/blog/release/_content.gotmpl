@@ -60,7 +60,7 @@
     {{- $content = printf "> [!NOTE]\n> This version has not been released yet. The notes below may still change.\n\n%s" $content -}}
   {{- end -}}
   {{- with $notes -}}
-    {{- $content = printf "%s\n\n[Release notes on the Stashix repository](%s)" $content . -}}
+    {{- $content = printf "%s\n\n[Release notes on the StashiX repository](%s)" $content . -}}
   {{- end -}}
 
   {{- $params := dict "version" $version "released" (gt (len $released) 0) "tags" (slice "release") -}}

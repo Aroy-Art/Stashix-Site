@@ -1,41 +1,41 @@
 ---
-title: Stashix is early. Here's how you can help
+title: StashiX is early. Here's how you can help
 linkTitle: How you can help
-description: Stashix is early software. What that means if you run it today, and how you can help by testing, reporting bugs, improving the docs, translating or contributing code.
+description: StashiX is early software. What that means if you run it today, and how you can help by testing, reporting bugs, improving the docs, translating or contributing code.
 date: 2026-11-11
 tags: [announcement, contributing]
 categories: [news]
 ---
 
-Stashix [0.0.1](/blog/release/0.0.1/) is out, and it's usable: you can point
+StashiX [0.0.1](/blog/release/0.0.1/) is out, and it's usable: you can point
 it at your comics, read them in the browser and have metadata matched for you.
 But it's early software, and you should know what that means before you rely
 on it.
 
 ## What "early" means {#early}
 
-- **Expect bugs.** Stashix has been tested on a handful of libraries, not
+- **Expect bugs.** StashiX has been tested on a handful of libraries, not
   thousands. Unusual files, folder layouts and setups will turn up problems.
 - **Things will change.** Until 1.0.0, the database schema and the API can
   change between any two releases.
 - **Back up before you upgrade.** Back up the database before every upgrade,
   so you can go back if a release doesn't work for you.
-- **Decide whether Stashix may touch your files.** Edited metadata can be
-  written back into your files. If you'd rather Stashix never change them,
+- **Decide whether StashiX may touch your files.** Edited metadata can be
+  written back into your files. If you'd rather StashiX never change them,
   keep edits in the database only, and keep a backup of your library either
   way.
 
 ## How you can help {#help}
 
 You don't need to write code to make a difference. The most useful thing right
-now is people using Stashix and telling us where it falls short.
+now is people using StashiX and telling us where it falls short.
 
 ### Try it and report what breaks {#report}
 
-[Install Stashix](/docs/get-started/installation/), point it at your library
+[Install StashiX](/docs/get-started/installation/), point it at your library
 and use it. When something goes wrong, open an issue on
 [GitHub](https://github.com/aroy-art/stashix/issues/new/choose) with your
-Stashix version, how you installed it, what you did and what happened instead.
+StashiX version, how you installed it, what you did and what happened instead.
 The server log (`docker compose logs stashix`) usually helps.
 
 Files that won't open, series that group wrongly and metadata that matches
@@ -56,7 +56,7 @@ a change as a pull request.
 
 ### Translate the interface {#translate}
 
-Stashix is translated on
+StashiX is translated on
 [Hosted Weblate](https://hosted.weblate.org/engage/stashix/), in the browser:
 sign in, pick your language or start a new one, and translate. No Git or
 Elixir needed. The [contributing guide](/docs/contributing/#translate) has the
@@ -64,7 +64,7 @@ details.
 
 ### Work on the code {#code}
 
-Stashix is written in Elixir with Phoenix LiveView. The
+StashiX is written in Elixir with Phoenix LiveView. The
 [development instructions](https://github.com/aroy-art/stashix#development)
 cover running it from source. Sign off each commit (`git commit -s`) to
 certify you wrote it or have the right to submit it under the project's

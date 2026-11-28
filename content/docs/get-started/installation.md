@@ -1,18 +1,18 @@
 ---
 title: Installation
-seo_title: Install Stashix with Docker Compose
-description: Install Stashix with Docker Compose, from an empty folder to your first library.
+seo_title: Install StashiX with Docker Compose
+description: Install StashiX with Docker Compose, from an empty folder to your first library.
 weight: 10
 ---
 
-This guide runs Stashix and its PostgreSQL database with Docker Compose. Check
+This guide runs StashiX and its PostgreSQL database with Docker Compose. Check
 [what you need before installing](/docs/get-started/#requirements) first.
 
 ## Install {#install}
 
 1. ### Download the Compose files {#download}
 
-   Make a folder for Stashix and fetch the Compose file and the example
+   Make a folder for StashiX and fetch the Compose file and the example
    settings into it:
 
    ```bash
@@ -23,7 +23,7 @@ This guide runs Stashix and its PostgreSQL database with Docker Compose. Check
 
 1. ### Fill in the secrets {#secrets}
 
-   Stashix needs three random secrets and a database password. Paste these
+   StashiX needs three random secrets and a database password. Paste these
    lines into your terminal, in the `stashix` folder, to generate them and
    write them into `.env`:
 
@@ -41,7 +41,7 @@ This guide runs Stashix and its PostgreSQL database with Docker Compose. Check
 
    > [!WARNING]
    > Back up `.env`. If `STASHIX_ENCRYPTION_KEY` is lost or changed, the
-   > metadata source credentials Stashix has stored can't be read anymore.
+   > metadata source credentials StashiX has stored can't be read anymore.
    > Upgrading an install that ran without this key? See
    > [Adding the key to an older install](/docs/reference/configuration/#encryption-key-upgrade).
 
@@ -56,45 +56,45 @@ This guide runs Stashix and its PostgreSQL database with Docker Compose. Check
    | `POSTGRES_PASSWORD` | `openssl rand -hex 24`, or any password made of letters and numbers |
    {{< /details >}}
 
-1. ### Point Stashix at your library {#configure}
+1. ### Point StashiX at your library {#configure}
 
    Open `.env` and set the values only you know:
 
    | Setting | Set it to |
    |---|---|
-   | `LIBRARIES_PATH` | Your media folder **on this machine** (the host), such as `/srv/media`. Not a path inside the container or in Stashix. |
-   | `PHX_HOST` | The hostname you'll use to reach Stashix, such as `stashix.home.lan`. |
+   | `LIBRARIES_PATH` | Your media folder **on this machine** (the host), such as `/srv/media`. Not a path inside the container or in StashiX. |
+   | `PHX_HOST` | The hostname you'll use to reach StashiX, such as `stashix.home.lan`. |
    | `PUID` / `PGID` | A user and group that can read and write `LIBRARIES_PATH`. `id -u` and `id -g` print yours. |
 
    Compose makes `LIBRARIES_PATH` appear inside the container as `/libraries`.
-   Stashix only sees that side, so the folders you add as libraries later start
+   StashiX only sees that side, so the folders you add as libraries later start
    with `/libraries`:
 
    ```text
-   On this machine           Inside Stashix
+   On this machine           Inside StashiX
    /srv/media           ->   /libraries
    /srv/media/comics    ->   /libraries/comics    <- add as a library
    /srv/media/manga     ->   /libraries/manga     <- add as a library
    ```
 
-1. ### Start Stashix {#start}
+1. ### Start StashiX {#start}
 
    ```bash
    docker compose up -d
    ```
 
    The first start pulls the images and creates the database, which can take a
-   minute. The Stashix image comes from the GitHub Container Registry as
+   minute. The StashiX image comes from the GitHub Container Registry as
    `ghcr.io/aroy-art/stashix`.
 
 1. ### Finish setup in the browser {#setup}
 
    Open `http://<your-server>:4000`. A setup wizard asks you to create the
-   admin account. Then add a library. Enter its folder as Stashix sees it,
+   admin account. Then add a library. Enter its folder as StashiX sees it,
    under `/libraries` (for example `/libraries/comics`), not the path on
    your machine.
 
-   Stashix scans it straight away. Watch the progress under
+   StashiX scans it straight away. Watch the progress under
    **Admin → Libraries**.
 {.steps}
 
@@ -135,14 +135,14 @@ Run `docker compose up -d`, then add `/libraries/manga` as a library.
 
 ### Metadata in your files {#metadata-write-back}
 
-By default Stashix saves metadata you edit or match back to your files: CBZ
+By default StashiX saves metadata you edit or match back to your files: CBZ
 files get a `MetronInfo.xml` inside the archive, and other formats get a
 `<book name>.MetronInfo.xml` file next to them. Your edits then travel with the files and
 survive a database reset.
 
 To keep your library untouched, mount it read-only:
 
-1. In Stashix, open **Admin → Metadata** and turn off **Write metadata to
+1. In StashiX, open **Admin → Metadata** and turn off **Write metadata to
    files**. Metadata is then kept only in the database.
 2. In `docker-compose.yml`, add `:ro` to the library mount:
    `${LIBRARIES_PATH:-${LIBRARY_PATH:-./libraries}}:/libraries:ro`.
@@ -152,9 +152,9 @@ Turn the setting off first: with a read-only mount and the setting on, every
 metadata change still saves to the database, but each attempt to write the
 file fails and is logged as an error.
 
-## Update Stashix {#update}
+## Update StashiX {#update}
 
-The Compose file pins Stashix to one version, for example
+The Compose file pins StashiX to one version, for example
 `ghcr.io/aroy-art/stashix:0.0.1`, so it only changes when you change that tag.
 
 1. Read the [release notes](/blog/release/) for the new version. Before 1.0
@@ -193,12 +193,12 @@ and [File structure](/docs/admin-guide/scanner/file-structure/).
 error names it, for example `set STASHIX_ENCRYPTION_KEY in .env` or
 `set POSTGRES_PASSWORD in .env`.
 
-**Stashix logs `password authentication failed for user "stashix"`.** The
+**StashiX logs `password authentication failed for user "stashix"`.** The
 database keeps the password it was first created with, so changing
 `POSTGRES_PASSWORD` in `.env` later doesn't change it. Put the original
 password back. If you set `DATABASE_URL` yourself, check that it uses the
 same password.
 
-**Stashix exits saying `STASHIX_ENCRYPTION_KEY` is not valid base64 or must
+**StashiX exits saying `STASHIX_ENCRYPTION_KEY` is not valid base64 or must
 decode to 32 bytes.** The key was mistyped or generated with the wrong length.
 Generate it with `openssl rand -base64 32` and paste the whole output.

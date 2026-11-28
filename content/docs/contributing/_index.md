@@ -1,6 +1,6 @@
 ---
 title: Contributing
-description: How to help with Stashix. Report bugs, suggest features, improve the documentation, translate the interface, work on the code, or report a security issue privately.
+description: How to help with StashiX. Report bugs, suggest features, improve the documentation, translate the interface, work on the code, or report a security issue privately.
 weight: 50
 icon: fa-solid fa-handshake-angle
 menus:
@@ -12,10 +12,10 @@ menus:
       icon: fa-solid fa-handshake-angle
 ---
 
-Stashix is free software under the
+StashiX is free software under the
 [GNU AGPL v3 or later](https://github.com/aroy-art/stashix/blob/main/LICENSE),
 and help of any size is welcome. You don't need to write code: at this early
-stage, using Stashix and telling us where it falls short helps the most. For
+stage, using StashiX and telling us where it falls short helps the most. For
 a short overview, read [how you can help](/blog/post/how-to-help/).
 
 ## Ways to help {#ways}
@@ -25,7 +25,7 @@ a short overview, read [how you can help](/blog/post/how-to-help/).
 | Tell us something is broken         | [Report a bug](#issues)                 |
 | Ask for something new               | [Suggest a feature](#features)          |
 | Fix a typo or an unclear guide      | [Improve the documentation](#docs)      |
-| Use Stashix in your own language    | [Translate Stashix](#translate)         |
+| Use StashiX in your own language    | [Translate StashiX](#translate)         |
 | Fix a bug or build a feature        | [Work on the code](#code)               |
 | Report a vulnerability              | [Reporting security issues](security/)  |
 
@@ -36,7 +36,7 @@ first; if your problem is already there, add what you know to it. Otherwise
 open a [bug report](https://github.com/aroy-art/stashix/issues/new/choose) and
 include:
 
-- **Your Stashix version** and how you installed it (Docker Compose, from
+- **Your StashiX version** and how you installed it (Docker Compose, from
   source).
 - **What you did**, step by step, so someone else can do the same.
 - **What you expected**, and **what happened instead**.
@@ -85,20 +85,20 @@ make serve   # http://localhost:1313/
 ```
 
 Pages are Markdown under `content/docs/`. Keep sentences short, write for
-someone running Stashix for the first time, and test any command you add.
+someone running StashiX for the first time, and test any command you add.
 
-## Translate Stashix {#translate}
+## Translate StashiX {#translate}
 
 [![Translation status](https://hosted.weblate.org/widget/stashix/multi-auto.svg)](https://hosted.weblate.org/engage/stashix/)
 
 Translations are done on
 [Hosted Weblate](https://hosted.weblate.org/engage/stashix/), in the browser.
-You don't need Git, Elixir or a running Stashix.
+You don't need Git, Elixir or a running StashiX.
 
 1. **Sign in** to Hosted Weblate. You can make an account there, or log in
    with GitHub or GitLab.
 2. **Pick a language** on the
-   [Stashix project](https://hosted.weblate.org/projects/stashix/). If yours
+   [StashiX project](https://hosted.weblate.org/projects/stashix/). If yours
    isn't listed, choose **Start new translation** to add it.
 3. **Translate.** Weblate shows each English string with its context and
    suggestions. Strings marked **Needs editing** have a rough draft; check and
@@ -107,17 +107,17 @@ You don't need Git, Elixir or a running Stashix.
 A few rules keep the interface working:
 
 - **Keep placeholders as they are.** `%{count}`, `%{name}` and the like are
-  filled in by Stashix; move them where your language needs them, but don't
+  filled in by StashiX; move them where your language needs them, but don't
   translate or drop them. Weblate warns you if one goes missing.
 - **Fill in every plural form.** Strings such as "1 book / %{count} books"
   have one field per plural form of your language.
 - **Match the tone.** The English text is short and plain; aim for the same.
 
-### How translations reach Stashix {#translate-flow}
+### How translations reach StashiX {#translate-flow}
 
 Weblate collects your changes and commits them, with your name on them, to
 the `translations` branch of the repository. From there they're merged into
-`main` and ship with the next release. A new language appears in Stashix's
+`main` and ship with the next release. A new language appears in StashiX's
 language setting once enough of it is done.
 
 Found a mistake or something unclear in the English text itself? Leave a
@@ -132,7 +132,7 @@ comment on the string in Weblate, or
 
 ## Work on the code {#code}
 
-Stashix is written in Elixir with Phoenix LiveView, on PostgreSQL. To run it
+StashiX is written in Elixir with Phoenix LiveView, on PostgreSQL. To run it
 from source, follow the
 [development instructions](https://github.com/aroy-art/stashix#development) in
 the README. You need Elixir, Erlang/OTP, PostgreSQL and a few system tools
@@ -178,7 +178,7 @@ By contributing, you agree that your work is released under the
 ## Spread the word {#share}
 
 Star the [repository](https://github.com/aroy-art/stashix) and tell people
-who keep a comic or manga collection about Stashix.
+who keep a comic or manga collection about StashiX.
 
 - [Reporting security issues](security/): how to report a vulnerability privately.
 {.cards}

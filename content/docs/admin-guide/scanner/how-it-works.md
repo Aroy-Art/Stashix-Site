@@ -1,13 +1,13 @@
 ---
 title: How the Scanner Works
-seo_title: "How the Stashix scanner works: formats, metadata and scans"
+seo_title: "How the StashiX scanner works: formats, metadata and scans"
 description: File discovery, metadata parsing, thumbnail generation, and folder watching.
 weight: 10
 ---
 
 ## Supported formats
 
-Stashix reads the following file types:
+StashiX reads the following file types:
 
 | Format | Extension | Notes |
 |--------|-----------|-------|
@@ -21,7 +21,7 @@ Stashix reads the following file types:
 
 All other extensions are silently ignored. Files are matched case-insensitively (`.CBZ` and `.cbz` are equivalent).
 
-**Each file opens in the reader that suits it.** Comic archives and EPUBs or PDFs made of page images open in the page reader. Text EPUBs and PDFs, MOBI, AZW3, AZW and FB2 open in the text reader, which reflows the text and supports highlights, notes, bookmarks, search and read aloud. Stashix tells text PDFs from scanned ones on its own; to override its choice for one book, set **Reader** in the book's edit dialog. See [the User Guide](/docs/user-guide/#readers).
+**Each file opens in the reader that suits it.** Comic archives and EPUBs or PDFs made of page images open in the page reader. Text EPUBs and PDFs, MOBI, AZW3, AZW and FB2 open in the text reader, which reflows the text and supports highlights, notes, bookmarks, search and read aloud. StashiX tells text PDFs from scanned ones on its own; to override its choice for one book, set **Reader** in the book's edit dialog. See [the User Guide](/docs/user-guide/#readers).
 
 Libraries are either **comics** or **books** libraries, picked when you add them. The kind sets how a book opens when its file doesn't make that clear, the labels (issues or books), which libraries the Comics/Books switcher shows, and, for books libraries, that EPUB and OPF metadata is read. Any format works in either. To follow a Calibre library instead of scanning a folder, see [Calibre libraries](/docs/admin-guide/calibre/).
 
@@ -33,7 +33,7 @@ A full library scan runs through four sequential phases. You can watch progress 
 
 ### 1. Collecting
 
-Stashix walks the library root recursively and lists every file whose extension is in the supported set. The walk is parallelised so even very large libraries (tens of thousands of files) collect quickly.
+StashiX walks the library root recursively and lists every file whose extension is in the supported set. The walk is parallelised so even very large libraries (tens of thousands of files) collect quickly.
 
 ### 2. Parsing
 
@@ -72,7 +72,7 @@ If no sidecar exists, the first image inside the archive becomes the cover. Thum
 
 ## Orphan detection
 
-After importing, Stashix compares the files found on disk with the database. Any book whose file no longer exists is **soft-deleted** (marked with a deletion timestamp). It is hidden from all library views but its metadata and reading progress are retained. Re-adding the file restores it.
+After importing, StashiX compares the files found on disk with the database. Any book whose file no longer exists is **soft-deleted** (marked with a deletion timestamp). It is hidden from all library views but its metadata and reading progress are retained. Re-adding the file restores it.
 
 Series with no remaining books are also soft-deleted.
 
@@ -80,19 +80,19 @@ Series with no remaining books are also soft-deleted.
 
 ## Folder watching
 
-Stashix watches your library folders for filesystem events using the OS native API (inotify on Linux, FSEvents on macOS). When a supported file or one of its sidecars (cover image or metadata XML) is created, modified, or moved into a watched folder, the scanner queues a single-file scan after a **5-second debounce** — rapid saves (e.g. a download in progress) do not trigger repeated scans.
+StashiX watches your library folders for filesystem events using the OS native API (inotify on Linux, FSEvents on macOS). When a supported file or one of its sidecars (cover image or metadata XML) is created, modified, or moved into a watched folder, the scanner queues a single-file scan after a **5-second debounce** — rapid saves (e.g. a download in progress) do not trigger repeated scans.
 
-Stashix chooses which folders to watch when it starts. After you add a library, restart Stashix to watch it; until then, run **Scan** on the library to pick up new files.
+StashiX chooses which folders to watch when it starts. After you add a library, restart StashiX to watch it; until then, run **Scan** on the library to pick up new files.
 
 Deleting a file, or moving it out of a library, is not picked up live. The next full scan finds it during [orphan detection](#orphan-detection).
 
-Events for files Stashix itself just wrote (metadata write-back) are suppressed for 30 seconds to avoid re-importing its own output.
+Events for files StashiX itself just wrote (metadata write-back) are suppressed for 30 seconds to avoid re-importing its own output.
 
 ### If live watching is off
 
-If the watcher can't start, Stashix keeps running without it and **Admin → Libraries** shows **Live file watching is off** with the reason. New and changed files then appear only after you run **Scan** on a library.
+If the watcher can't start, StashiX keeps running without it and **Admin → Libraries** shows **Live file watching is off** with the reason. New and changed files then appear only after you run **Scan** on a library.
 
-On Linux the watcher needs `inotify-tools`. The Docker image includes it from version 0.0.2; if you see this notice on an older image, [update Stashix](/docs/get-started/installation/#update).
+On Linux the watcher needs `inotify-tools`. The Docker image includes it from version 0.0.2; if you see this notice on an older image, [update StashiX](/docs/get-started/installation/#update).
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Get Started
-seo_title: Get started with Stashix, a self-hosted comic server
-description: What Stashix does, what it needs to run, and how to install it.
+seo_title: Get started with StashiX, a self-hosted comic server
+description: What StashiX does, what it needs to run, and how to install it.
 weight: 20
 icon: fa-solid fa-rocket
 menus:
@@ -13,7 +13,7 @@ menus:
       icon: fa-solid fa-rocket
 ---
 
-Stashix is a self-hosted library for comics and ebooks. You point it at the
+StashiX is a self-hosted library for comics and ebooks. You point it at the
 folders where your files already live, and it builds a browsable, searchable
 shelf you can read from any browser on your network.
 
@@ -30,7 +30,7 @@ shelf you can read from any browser on your network.
   `metadata.db`. See [Calibre libraries](/docs/admin-guide/calibre/).
 - **Collections** of books and whole series, in your own order, shared or
   private. See [Collections](/docs/user-guide/collections/).
-- **A library that keeps itself up to date.** Stashix
+- **A library that keeps itself up to date.** StashiX
   [watches your folders](/docs/admin-guide/scanner/how-it-works/#folder-watching)
   and imports new files a few seconds after they land.
 - **Metadata from your files.** Series, issue numbers, creators and publishers
@@ -42,13 +42,13 @@ shelf you can read from any browser on your network.
   permissions and age-gates for younger readers.
 - **Installable on your phone** as a progressive web app on Android.
 
-Stashix reads `.cbz`, `.cbr`, `.cb7`, `.epub`, `.pdf`, `.mobi`, `.azw3`,
+StashiX reads `.cbz`, `.cbr`, `.cb7`, `.epub`, `.pdf`, `.mobi`, `.azw3`,
 `.azw`, `.fb2` and `.fbz` files. Anything else in a library folder is ignored.
 See [supported formats](/docs/admin-guide/scanner/how-it-works/#supported-formats).
 
 ## How it fits together {#overview}
 
-Stashix runs as two containers: the Stashix server and a PostgreSQL database.
+StashiX runs as two containers: the StashiX server and a PostgreSQL database.
 The default Compose file mounts your library folder read-write, so metadata
 you edit can be saved back into your files. Covers, thumbnails and caches go
 into a separate data volume.
@@ -66,7 +66,7 @@ your library folder ◀─(read-write)─▶ stashix ◀──▶ postgres
 |---|---|
 | Docker with Compose | Any host that runs Linux containers: a home server, a NAS or a VPS. |
 | Your library on disk | One folder (or a parent of several) that holds your comics and ebooks. |
-| A user ID that can use it | Stashix runs as `PUID`/`PGID` (default `1000`) and must be able to read the library folder, and write to it to save metadata. |
+| A user ID that can use it | StashiX runs as `PUID`/`PGID` (default `1000`) and must be able to read the library folder, and write to it to save metadata. |
 | Three random secrets | Generated with `openssl` during setup. See [Installation](/docs/get-started/installation/#secrets). |
 | A modern browser | Any current desktop or mobile browser. |
 
@@ -86,5 +86,5 @@ system tools (`vips`, `p7zip`, `unrar`, `pdfinfo`, `pdftoppm`).
 {{< /card >}}
 {{< /cards >}}
 
-Once Stashix is running, open `http://<your-server>:4000`, create the admin
+Once StashiX is running, open `http://<your-server>:4000`, create the admin
 account, and add your first library.

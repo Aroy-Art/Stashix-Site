@@ -1,7 +1,7 @@
 ---
 title: File Structure
-seo_title: Comic library folder structure for Stashix
-description: How to organise your library folders so Stashix groups books into series correctly.
+seo_title: Comic library folder structure for StashiX
+description: How to organise your library folders so StashiX groups books into series correctly.
 weight: 20
 ---
 
@@ -23,7 +23,7 @@ Place all issues of a series in one folder named after the series. The folder na
     └── Batman 500 (1993).cbz
 ```
 
-Stashix strips common year and date suffixes from the folder name and stores them as `start_year` / `end_year` on the series record. Supported patterns:
+StashiX strips common year and date suffixes from the folder name and stores them as `start_year` / `end_year` on the series record. Supported patterns:
 
 | Folder name | Series name | Start | End | Ongoing |
 |-------------|-------------|-------|-----|---------|
@@ -61,7 +61,7 @@ You can also designate a folder as a **standalone container** — every file ins
 
 ## Optional: publisher folder
 
-If your library has a **three-level hierarchy** (publisher → series → issues), Stashix infers the publisher from the grandparent folder for new books:
+If your library has a **three-level hierarchy** (publisher → series → issues), StashiX infers the publisher from the grandparent folder for new books:
 
 ```
 /comics/
@@ -112,7 +112,7 @@ A library that combines all of the above: publisher folders, ongoing and finishe
 
 ## Metadata precedence
 
-Within a single file, Stashix merges metadata from multiple sources. The order of precedence, highest first:
+Within a single file, StashiX merges metadata from multiple sources. The order of precedence, highest first:
 
 1. **Sidecar XML** — `<filename>.MetronInfo.xml` or `<filename>.ComicInfo.xml` next to the file (an older single `<filename>.xml` in either format is still read)
 2. **Embedded MetronInfo.xml** — inside the archive
@@ -125,7 +125,7 @@ Later sources fill in gaps; earlier sources win on any field they provide. Excep
 
 ## Filename patterns
 
-When no embedded metadata is present, Stashix extracts the series name, issue number, volume, and year from the filename. The parser tries the following patterns in order and stops at the first match:
+When no embedded metadata is present, StashiX extracts the series name, issue number, volume, and year from the filename. The parser tries the following patterns in order and stops at the first match:
 
 | Pattern | Example filename | Extracted |
 |---------|-----------------|-----------|
@@ -145,7 +145,7 @@ Noise tags — `(Digital)`, `(HQ)`, `(Webrip)`, `(c2c)`, `(Retail)`, `(FIXED)`, 
 
 **Do** keep each series in its own folder, named consistently. The scanner detects folder renames by comparing file hashes, so your reading progress survives renaming a series folder.
 
-**Do not** mix multiple series in one folder. Stashix uses one folder = one series, so all files in the same directory end up in the same series.
+**Do not** mix multiple series in one folder. StashiX uses one folder = one series, so all files in the same directory end up in the same series.
 
 **Do not** nest series inside each other more than one level below the library root unless you use the publisher pattern. Deep nesting is supported by the recursive walker but only one folder level above the file becomes the series.
 

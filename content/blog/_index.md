@@ -1,6 +1,6 @@
 ---
 title: Blog
-description: News from the Stashix project. Release announcements, design notes and write-ups about the self-hosted comic and manga server.
+description: News from the StashiX project. Release announcements, design notes and write-ups about the self-hosted comic and manga server.
 type: blog
 icon: fa-solid fa-blog
 sidebar_root_for: self
@@ -15,4 +15,4 @@ cascade:
   reading_time: true
 ---
 
-News, design notes and release announcements for Stashix.
+News, design notes and release announcements for StashiX.
