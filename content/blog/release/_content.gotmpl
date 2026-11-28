@@ -72,7 +72,6 @@
     {{- $params = merge $params (dict "noindex" true) -}}
     {{- $sitemap = dict "disable" true -}}
   {{- end -}}
-  {{- with $summary }}{{ $params = merge $params (dict "description" .) }}{{ end -}}
   {{- $page := dict
     "path" (urlize $version)
     "title" (printf "Stashix %s" $version)
@@ -80,7 +79,9 @@
     "params" $params
     "sitemap" $sitemap
   -}}
-  {{- with $summary }}{{ $page = merge $page (dict "summary" .) }}{{ end -}}
+  {{- /* The description is a top-level AddPage key: Hugo 0.170 no longer
+         reads it from `params`, and the blog layout shows it as the lead. */ -}}
+  {{- with $summary }}{{ $page = merge $page (dict "summary" . "description" .) }}{{ end -}}
   {{- /* AddPage reads dates from a `dates` map; a top-level `date` key is
          silently ignored and leaves the page undated. */ -}}
   {{- if $released }}{{ $page = merge $page (dict "dates" (dict "date" (time.AsTime $when))) }}{{ end -}}
