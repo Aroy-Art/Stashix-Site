@@ -15,12 +15,19 @@ place.
 
 ## Why StashiX
 
-Most collections start as a folder of `.cbz` files and grow into something
-nobody can find their way around. StashiX keeps your files where they are and
-builds a library on top of them:
+Most collections start as a folder of `.cbz` or `.epub` files and grow into
+something nobody can find their way around. StashiX keeps your files where
+they are and builds a library on top of them:
 
-- **Read in the browser.** The built-in reader for comics and manga saves
-  your place on every page, per user, and has a long-strip mode for webtoons.
+- **Read in the browser.** A page reader for comics and manga, with a
+  long-strip mode for webtoons, and a text reader for ebooks with highlights,
+  notes, bookmarks and read aloud. Your place is saved per user.
+- **Read on your devices.** Kobo eReaders and KOReader sync your place both
+  ways, and OPDS reading apps can browse and download your library.
+- **Calibre libraries.** Point StashiX at a Calibre library and it follows
+  every change you make in Calibre.
+- **Collections.** Gather books and whole series into your own ordered,
+  shareable lists.
 - **Folder watching.** Drop a file into a watched folder and it appears in the
   library a few seconds later.
 - **Metadata from your files.** Series, issue numbers, creators and publishers
@@ -29,15 +36,16 @@ builds a library on top of them:
   against Metron, Comic Vine and the Grand Comics Database, and fills in
   credits, summaries, story arcs and more. Confident matches are applied on
   their own; anything unclear waits for you in a review queue.
-- **Full-text search** across titles, series and publishers.
+- **Search** across titles, series, publishers and collections, and inside
+  EPUB and PDF books.
 - **Accounts for the household.** Admin and user roles, per-library
   permissions and age-gates.
 - **Installable on your phone** as a progressive web app.
 
-StashiX reads `.cbz`, `.cbr`, `.cb7` and `.pdf` files, plus image-based
-`.epub` files such as manga. Text ebooks can't be read yet. Metadata you
-edit is saved back to your files, or kept only in the database if you'd rather
-StashiX never touch them.
+StashiX reads comics in `.cbz`, `.cbr` and `.cb7`, and books in `.epub`,
+`.pdf`, `.mobi`, `.azw3`, `.azw`, `.fb2` and `.fbz`. Metadata you edit is saved
+back to your files, or kept only in the database if you'd rather StashiX never
+touch them.
 
 ## Try it
 
@@ -55,8 +63,10 @@ shows how to lay out your folders so series group correctly.
 
 ## What's next
 
-StashiX is early: the first release, [0.0.1](/blog/release/0.0.1/), is out
-now. On the roadmap are more formats, more metadata sources, reading lists,
-and translation and localization of the interface. Follow along, report bugs
-or ask questions on [GitHub](https://github.com/aroy-art/stashix).
+StashiX is early software, and every release adds to it: the
+[release notes](/blog/release/) say what changed, and the
+[roadmap](https://github.com/aroy-art/stashix#todo) what's planned. Follow
+along, report bugs or ask questions on
+[GitHub](https://github.com/aroy-art/stashix), and if you'd like to lend a
+hand, here's [how you can help](/blog/post/how-to-help/).
 StashiX is free and open source under the AGPL-3.0-or-later.
