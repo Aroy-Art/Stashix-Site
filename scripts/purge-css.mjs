@@ -9,11 +9,17 @@
 // the matching integrity="sha256-…" values in every HTML page are updated too;
 // a stale hash would make the browser refuse the stylesheet.
 //
+// Hugo names each stylesheet after a hash of its content, and _headers lets
+// browsers cache /css/ for a year. Purging changes the content, so a rewritten
+// file is renamed after a hash of what it now holds, and the pages are pointed
+// at the new name; otherwise a later deploy could purge differently under the
+// same name and cached copies would miss its classes.
+//
 // Usage: node scripts/purge-css.mjs [public-dir]
 
 import { createHash } from 'node:crypto';
-import { readFile, readdir, writeFile } from 'node:fs/promises';
-import { join, relative } from 'node:path';
+import { readFile, readdir, rename, writeFile } from 'node:fs/promises';
+import { basename, dirname, join, relative } from 'node:path';
 import postcss from 'postcss';
 import { PurgeCSS } from 'purgecss';
 
@@ -31,6 +37,9 @@ async function walk(dir) {
 
 const sri = (text) =>
   'sha256-' + createHash('sha256').update(text).digest('base64');
+
+// Hugo's fingerprint: a sha256 hex digest before the extension.
+const FINGERPRINT = /\.[0-9a-f]{64}\.css$/;
 
 // PurgeCSS drops a whole rule when any class inside a selector list such as
 // :is(.a,.b,.c) is unused, even though the rule still matches through the
@@ -74,6 +83,17 @@ const files = await walk(root);
 const html = files.filter((f) => f.endsWith('.html'));
 const js = files.filter((f) => f.endsWith('.js'));
 const cssFiles = files.filter((f) => f.endsWith('.css'));
+
+// /css/* is served as immutable, so a stylesheet there must change its name
+// whenever its content changes.
+const unnamed = cssFiles.filter(
+  (f) => relative(root, f).startsWith('css/') && !FINGERPRINT.test(f),
+);
+if (unnamed.length > 0) {
+  throw new Error(
+    `purge-css: stylesheets under css/ must be fingerprinted (they are cached as immutable): ${unnamed.map((f) => relative(root, f)).join(', ')}`,
+  );
+}
 
 const usedPresets = new Set();
 for (const file of html) {
@@ -123,6 +143,7 @@ const results = await new PurgeCSS().purge({
 });
 
 const integrity = new Map();
+const renamed = new Map();
 let before = 0;
 let after = 0;
 
@@ -137,8 +158,15 @@ for (const [i, file] of cssFiles.entries()) {
   if (purged === original) continue;
   await writeFile(file, purged);
   integrity.set(sri(original), sri(purged));
+  let target = file;
+  if (FINGERPRINT.test(file)) {
+    const digest = createHash('sha256').update(purged).digest('hex');
+    target = join(dirname(file), basename(file).replace(FINGERPRINT, `.${digest}.css`));
+    await rename(file, target);
+    renamed.set(basename(file), basename(target));
+  }
   console.log(
-    `purge-css: ${relative(root, file)} ${original.length} -> ${purged.length} bytes`,
+    `purge-css: ${relative(root, target)} ${original.length} -> ${purged.length} bytes`,
   );
 }
 
@@ -147,6 +175,7 @@ if (integrity.size > 0) {
     const text = await readFile(file, 'utf8');
     let next = text;
     for (const [from, to] of integrity) next = next.replaceAll(from, to);
+    for (const [from, to] of renamed) next = next.replaceAll(from, to);
     if (next !== text) await writeFile(file, next);
   }
 }

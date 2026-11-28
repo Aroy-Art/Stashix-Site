@@ -9,10 +9,13 @@
   Cross-Origin-Opener-Policy: same-origin
   ! Access-Control-Allow-Origin
 
-# Fingerprinted by Hugo and never rewritten after the build. The /css/
-# stylesheets are fingerprinted too but scripts/purge-css.mjs rewrites them in
-# place under the same name, so they keep the default caching.
+# Fingerprinted: named after their content, so a changed file gets a new
+# name. Hugo fingerprints both; scripts/purge-css.mjs renames each stylesheet
+# it rewrites after the new content, and refuses an unfingerprinted one here.
 /js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
   Cache-Control: public, max-age=31536000, immutable
 
 /webfonts/*
