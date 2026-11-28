@@ -17,5 +17,8 @@ Run and maintain a Stashix server once it is installed. Start with the
 keeps the library in step with your folders, and how to lay out those folders
 so books group into the right series.
 
+To follow a Calibre library instead of scanning a folder, see
+[Calibre libraries](calibre/).
+
 For every environment variable and its default, see the
 [configuration reference](/docs/reference/configuration/). [Monitoring](/docs/admin-guide/monitoring/) covers Prometheus metrics and the logs that point at slow pages or proxy problems.
