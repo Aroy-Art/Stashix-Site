@@ -59,4 +59,4 @@ StashiX is early: the first release, [0.0.1](/blog/release/0.0.1/), is out
 now. On the roadmap are more formats, more metadata sources, reading lists,
 and translation and localization of the interface. Follow along, report bugs
 or ask questions on [GitHub](https://github.com/aroy-art/stashix).
-StashiX is free and open source under the AGPL-3.0.
+StashiX is free and open source under the AGPL-3.0-or-later.

@@ -20,7 +20,7 @@ the one that fits your collection. If you already run one of the others, see
 
 | | StashiX | Komga | Kavita |
 |---|---|---|---|
-| Licence | AGPL-3.0 | MIT | GPL-3.0 |
+| Licence | AGPL-3.0-or-later | MIT | GPL-3.0 |
 | Comic archives | CBZ, CBR, CB7 | CBZ, CBR | CBZ, CBR, CB7, ZIP, RAR |
 | PDF | Yes, text and scanned | Yes | Yes |
 | EPUB | Yes, including text books | Yes | Yes, including text books |
