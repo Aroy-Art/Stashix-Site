@@ -106,7 +106,51 @@ A library that combines all of the above: publisher folders, ongoing and finishe
         └── Issue 2 - Tears of an Angel (1994).jpg
 ```
 
-**Cover images** are optional. A `cover.jpg` (or `.jpeg`, `.png`, `.webp`) in a series folder is used as the series cover. An image with the same name as a book file, such as `Issue 1 - Rusty Angel (1994).jpg`, is used as that book's cover instead of one generated from the file. Other images in the folder are ignored.
+**Cover images** are optional; see [Cover images](#cover-images) below for the naming rules and for several covers per book or series.
+
+---
+
+## Cover images
+
+Images next to your files override the cover StashiX would take from inside the file. Extensions can be `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif` or `.gif` (a GIF shows its first frame), in any letter case.
+
+**Book covers.** An image named exactly like the book file is its cover:
+
+```
+Saga 001.cbz
+Saga 001.jpg        ← cover of Saga 001
+```
+
+**Series covers.** In a series folder, `cover.*`, `folder.*` or `poster.*` (the names Kodi and Plex use) is the series cover. With more than one, `cover` wins over `folder`, and `folder` over `poster`. Series covers are only shown to people who may see every book in the series; everyone else sees the cover of the first issue they can see. A folder with a Calibre `metadata.opf` holds one book, so its `cover.jpg` is that book's cover, not a series cover.
+
+### Several covers
+
+A book or series can have several covers, such as variant covers or a back cover. Add a number to the name with one of these separators:
+
+| Separator | Example |
+|---|---|
+| `-N` | `Saga 001-1.jpg`, `cover-2.png` |
+| `_N` | `Saga 001_2.jpg` |
+| ` (N)` | `Saga 001 (3).webp` |
+| `.N` | `Saga 001.4.jpg` |
+
+A plain space doesn't count: `Saga 001 2.jpg` is not a cover of `Saga 001`, because book names often end in numbers already. When an image is named exactly like another book in the folder, it belongs to that book: if `Saga 001-1.cbz` exists, `Saga 001-1.jpg` is its cover rather than variant 1 of `Saga 001`.
+
+```
+Saga (2012)/
+├── cover.jpg              ← series cover
+├── cover-2.jpg            ← second series cover
+├── Saga 001.cbz
+├── Saga 001.jpg           ← main cover of issue 1
+├── Saga 001-1.jpg         ← variant cover
+└── Saga 001 (2).jpg       ← another variant cover
+```
+
+**The main cover** is the one shown everywhere, including in reading apps over OPDS and on a Kobo. It is the unnumbered image. Without one, the lowest number wins (`-2` comes before `-10`). The cover inside the file is used only when there is no image at all. The other covers are listed in the book's or series' cover lightbox: click the cover on its page, then use the arrows, the arrow keys or a swipe. The cover marked "from the file" is the one taken from inside the book.
+
+An admin can make any of them the main cover from the **⋯** menu in the lightbox (**Use as main cover**). The choice survives rescans for as long as the image exists. **Reset main cover** goes back to the naming rules, and so does deleting the chosen image.
+
+New, changed and deleted cover images are picked up by [folder watching](/docs/admin-guide/scanner/how-it-works/#folder-watching) within seconds. Without the watcher, rescan the book for its covers, or the series for the series covers. A plain library scan picks up series covers but skips books whose own file hasn't changed, so their new images wait for a forced rescan.
 
 ---
 

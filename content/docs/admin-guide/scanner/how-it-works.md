@@ -57,16 +57,17 @@ Parsed files are upserted into the database:
 
 ### 4. Thumbnails
 
-After all books are imported, cover thumbnails are generated (up to 4 at a time). The scanner looks for a sidecar image first:
+After all books are imported, covers are gathered (up to 4 books at a time). The scanner records every cover image next to the book, and its numbered variants:
 
 ```
 Batman 001.cbz
-Batman 001.jpg   ← used as cover if present
+Batman 001.jpg     ← main cover if present
+Batman 001-2.jpg   ← another cover
 ```
 
-Supported sidecar extensions: `.jpg`, `.jpeg`, `.png`, `.webp`.
+It also takes the cover from inside the file (the first image of an archive, or the cover an ebook carries) and stores it as JPEG in the configured thumbnail directory. That one is the main cover only when there is no image next to the book. Images next to the book are served from where they are, not copied. Each cover gets a [BlurHash](https://blurha.sh/) for smooth loading placeholders. After a library scan, every series folder is checked for `cover.*`, `folder.*` and `poster.*` images too.
 
-If no sidecar exists, the first image inside the archive becomes the cover. Thumbnails are stored as JPEG in the configured thumbnail directory and a [BlurHash](https://blurha.sh/) is computed for smooth loading placeholders.
+See [Cover images](/docs/admin-guide/scanner/file-structure/#cover-images) for the naming rules.
 
 ---
 
