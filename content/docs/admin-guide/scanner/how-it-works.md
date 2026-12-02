@@ -67,7 +67,7 @@ Batman 001-2.jpg   ← another cover
 
 It also takes the cover from inside the file (the first image of an archive, or the cover an ebook carries) and stores it as JPEG in the configured thumbnail directory. That one is the main cover only when there is no image next to the book. Images next to the book are served from where they are, not copied. Each cover gets a [BlurHash](https://blurha.sh/) for smooth loading placeholders. After a library scan, every series folder is checked for `cover.*`, `folder.*` and `poster.*` images too.
 
-See [Cover images](/docs/admin-guide/scanner/file-structure/#cover-images) for the naming rules.
+See [Covers](/docs/admin-guide/scanner/covers/) for the naming rules.
 
 ---
 
