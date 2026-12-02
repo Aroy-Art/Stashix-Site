@@ -1,4 +1,4 @@
-sections: [hero, metrics, cards, { type: cta, key: translate }, command-box, cta]
+sections: [hero, metrics, cards, { type: cards, key: more-features }, { type: markdown, key: more-note }, { type: cta, key: translate }, command-box, cta]
 
 hero:
   align: start
@@ -33,7 +33,7 @@ cards:
   columns: 3
   items:
     - title: Read in the browser
-      desc: A page reader for comics and manga, and a text reader for EPUB, PDF, MOBI, AZW3 and FB2 with highlights, notes, bookmarks and read aloud.
+      desc: A page reader for comics and manga, with a webtoon mode, and a text reader for EPUB, PDF, MOBI, AZW3 and FB2 with highlights, notes, bookmarks and read aloud.
       icon: fa-solid fa-book-open
     - title: Sync your e-reader
       desc: Kobo eReaders sync books, progress and shelves. KOReader syncs progress. OPDS apps such as Panels, Chunky and Thorium browse and download.
@@ -41,24 +41,48 @@ cards:
     - title: Calibre libraries
       desc: Point a library at your Calibre folder. Books, covers, series, custom columns and notes follow Calibre on every change.
       icon: fa-solid fa-book-bookmark
-    - title: Collections
-      desc: Gather books and whole series into ordered collections. Share them, download them as a ZIP, or see them as shelves on your Kobo.
-      icon: fa-solid fa-layer-group
     - title: Series & issue matching
       desc: Identifies every series and issue against Metron, Comic Vine and GCD, then fills in credits, summaries and story arcs. Unclear matches wait in a review queue.
       icon: fa-solid fa-tags
+    - title: Collections
+      desc: Gather books and whole series into ordered collections. Share them, download them as a ZIP, or see them as shelves on your Kobo.
+      icon: fa-solid fa-layer-group
     - title: Search that forgives typos
       desc: Search titles, series, publishers and collections, find books by ISBN, and search inside EPUB and PDF books.
       icon: fa-solid fa-magnifying-glass
+
+more-features:
+  class: sx-features sx-features--more
+  columns: 4
+  items:
+    - title: Watched folders
+      desc: New files import within seconds.
+      icon: fa-solid fa-folder-open
+    - title: Metadata in your files
+      desc: Saved back as MetronInfo.xml.
+      icon: fa-solid fa-file-code
     - title: Users & age-gates
-      desc: Admin and user roles with per-library permissions, download rights and age ratings.
+      desc: Roles, library access and age ratings.
       icon: fa-solid fa-user-shield
+    - title: Downloads
+      desc: Issues, series or collections as ZIP.
+      icon: fa-solid fa-file-zipper
     - title: Install it like an app
-      desc: A progressive web app for your home screen, with a data saver for slow connections.
+      desc: A PWA for your home screen.
       icon: fa-solid fa-mobile-screen
+    - title: Data saver
+      desc: Lighter on slow connections.
+      icon: fa-solid fa-gauge-simple
     - title: In your language
-      desc: Every screen is translatable, and StashiX follows your browser's language or the one you pick in your settings. Translations come from the community.
+      desc: Community translations, auto-detected.
       icon: fa-solid fa-language
+    - title: Prometheus metrics
+      desc: Server metrics, ready for Grafana.
+      icon: fa-solid fa-chart-line
+
+more-note:
+  class: sx-more-note
+  body: And plenty more…
 
 translate:
   class: sx-translate

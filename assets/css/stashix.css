@@ -384,6 +384,95 @@ html[data-td-preset='ink'][data-bs-theme='dark'] .td-landing-landing { --td-grid
   box-shadow: 3px 3px 0 var(--sx-pop);
 }
 
+/* Primary features: big panels, at most six (phones keep the compact layout). */
+@media (min-width: 768px) {
+  .sx-features:not(.sx-features--more) .td-landing-card {
+    padding: clamp(26px, 3.4vw, 36px);
+  }
+  .sx-features:not(.sx-features--more) .td-landing-card__media {
+    width: 56px;
+    height: 56px;
+    font-size: 1.5rem;
+  }
+  .sx-features:not(.sx-features--more) .td-landing-card h3 {
+    font-size: 1.35rem;
+  }
+}
+
+/* Other features: a compact grid tucked under the primary cards, one grid
+   gap below them, with a closing line under it. */
+.sx-features:not(.sx-features--more) { padding-bottom: 16px; }
+.sx-features--more {
+  border-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.sx-more-note {
+  border-top: 0;
+  padding-top: 28px;
+  text-align: center;
+}
+.sx-more-note .td-landing-markdown { margin-inline: auto; text-align: center; }
+.sx-more-note .td-landing-markdown p {
+  margin: 0;
+  color: var(--bs-secondary-color);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 700;
+}
+.sx-features--more .td-landing-card-grid { gap: 12px; }
+.sx-features--more .td-landing-card {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 12px;
+  align-content: start;
+  padding: 16px;
+}
+.sx-features--more .td-landing-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--sx-pop);
+}
+.sx-features--more .td-landing-card__media {
+  grid-row: 1 / span 2;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  font-size: 0.95rem;
+  box-shadow: 2px 2px 0 var(--sx-pop);
+}
+.sx-features--more .td-landing-card h3 {
+  margin: 2px 0 4px;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.sx-features--more .td-landing-card__description p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+/* Phones: two narrow columns, icon above the text. */
+@media (max-width: 767.98px) {
+  .sx-features.sx-features--more .td-landing-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sx-features.sx-features--more .td-landing-card {
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+  }
+  .sx-features.sx-features--more .td-landing-card__media {
+    width: 32px;
+    height: 32px;
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+  }
+  .sx-features.sx-features--more .td-landing-card h3 { font-size: 0.95rem; }
+  .sx-features.sx-features--more .td-landing-card__description p { font-size: 0.82rem; }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .sx-features--more .td-landing-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ── Final CTA: violet cover panel ───────────────────────────────────────── */
 .sx-cta { border-top: 0; }
 .sx-cta .td-landing-final-cta {
