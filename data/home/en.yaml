@@ -36,6 +36,8 @@ cards:
       desc: A page reader for comics and manga, with a webtoon mode, and a text reader for EPUB, PDF, MOBI, AZW3 and FB2 with highlights, notes, bookmarks and read aloud.
       icon: fa-solid fa-book-open
     - title: Sync your e-reader
+      class: sx-card--help
+      meta: "[Testers wanted](https://github.com/aroy-art/stashix/issues)"
       desc: Kobo eReaders sync books, progress and shelves. KOReader syncs progress. OPDS apps such as Panels, Chunky and Thorium browse and download.
       icon: fa-solid fa-tablet-screen-button
     - title: Calibre libraries

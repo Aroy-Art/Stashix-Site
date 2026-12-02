@@ -384,6 +384,51 @@ html[data-td-preset='ink'][data-bs-theme='dark'] .td-landing-landing { --td-grid
   box-shadow: 3px 3px 0 var(--sx-pop);
 }
 
+/* Corner ribbon on a card that asks for help, e.g. testers for a feature. */
+.sx-features .td-landing-card.sx-card--help {
+  position: relative;
+  overflow: hidden;
+}
+.sx-card--help .td-landing-card__meta {
+  position: absolute;
+  top: 32px;
+  right: -48px;
+  z-index: 1;
+  width: 190px;
+  margin: 0;
+  padding: 5px 0;
+  transform: rotate(45deg);
+  background: #facc15;
+  color: oklch(13% 0.028 261.692);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: 0 2px 0 oklch(13% 0.028 261.692 / 0.35);
+}
+.sx-card--help .td-landing-card__meta a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+.sx-card--help .td-landing-card__meta a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 767.98px) {
+  .sx-features .td-landing-card.sx-card--help { padding-right: 60px; }
+  .sx-card--help .td-landing-card__meta {
+    top: 26px;
+    right: -36px;
+    width: 150px;
+    padding: 3px 0;
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+  }
+}
+
 /* Primary features: big panels, at most six (phones keep the compact layout). */
 @media (min-width: 768px) {
   .sx-features:not(.sx-features--more) .td-landing-card {
