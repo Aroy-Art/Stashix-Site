@@ -22,6 +22,7 @@ import { readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, relative } from 'node:path';
 import postcss from 'postcss';
 import { PurgeCSS } from 'purgecss';
+import selectorParser from 'postcss-selector-parser';
 
 const root = process.argv[2] ?? 'public';
 
@@ -61,17 +62,38 @@ function protectSelectorLists(css) {
 // page only ever wears the presets its HTML names in data-td-preset (the site
 // offers one, ink). Drop selectors that need any other preset; a rule whose
 // selectors all do goes entirely.
-const PRESET = /\[data-td-preset=['"]?([\w-]+)['"]?\]/g;
+//
+// Inside :is() and :where() each alternative counts on its own:
+// :is([data-td-preset=ink],[data-td-preset=terminal]) .x still matches on an
+// ink page, so only the terminal alternative is dropped. Presets named inside
+// :not() or :has() are left alone, since they don't make a selector need them.
+function presetsSatisfied(selector, used) {
+  let ok = true;
+  for (const node of [...selector.nodes]) {
+    if (node.type === 'attribute' && node.attribute === 'data-td-preset') {
+      if (node.value !== undefined && !used.has(node.value)) ok = false;
+    } else if (node.type === 'pseudo' && /^:(is|where)$/i.test(node.value)) {
+      for (const inner of [...node.nodes]) {
+        if (!presetsSatisfied(inner, used)) inner.remove();
+      }
+      if (node.nodes.length === 0) ok = false;
+    }
+  }
+  return ok;
+}
 
 function dropUnusedPresets(css, used) {
   const ast = postcss.parse(css);
   ast.walkRules((rule) => {
     if (rule.parent?.type === 'atrule' && /keyframes$/.test(rule.parent.name)) return;
-    const keep = rule.selectors.filter((selector) =>
-      [...selector.matchAll(PRESET)].every(([, name]) => used.has(name)),
-    );
-    if (keep.length === 0) rule.remove();
-    else if (keep.length < rule.selectors.length) rule.selectors = keep;
+    if (!rule.selector.includes('data-td-preset')) return;
+    const kept = selectorParser((root) => {
+      root.each((selector) => {
+        if (!presetsSatisfied(selector, used)) selector.remove();
+      });
+    }).processSync(rule.selector);
+    if (kept.trim() === '') rule.remove();
+    else rule.selector = kept;
   });
   ast.walkAtRules((at) => {
     if (at.nodes && at.nodes.length === 0) at.remove();
