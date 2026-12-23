@@ -19,6 +19,12 @@ languages:
 
 markup:
   goldmark:
+    # Resolve root-relative links like `/docs/x/` to the page's permalink, so
+    # they stay inside a versioned build served under /<tag>/ (see
+    # scripts/build-versions.sh) instead of jumping to the latest docs.
+    renderHooks:
+      link:
+        useEmbedded: always
     renderer:
       unsafe: true
     parser:

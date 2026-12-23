@@ -8,6 +8,15 @@
       "position" "site configuration" "value" . "kind" "web") -}}
     {{ if $validated.valid }}{{ $latestVersion = $validated.href }}{{ end -}}
   {{ end -}}
+  {{/* StashiX: point at this same page in the latest docs, not the latest
+       home page, like the Version menu does with version_menu_pagelinks.
+       It is the same site, so it opens in the same tab (the theme used a
+       new one). */ -}}
+  {{ with $latestVersion -}}
+    {{ $basePath := strings.TrimSuffix "/" (urls.Parse $.Site.BaseURL).Path -}}
+    {{ $pagePath := strings.TrimPrefix $basePath $.RelPermalink -}}
+    {{ $latestVersion = printf "%s/%s" (strings.TrimSuffix "/" .) (strings.TrimPrefix "/" $pagePath) -}}
+  {{ end -}}
   {{ with .Site.Params.version -}}
   {{/* A note, not a status region: the banner is part of every page as it
        loads and never changes while the reader is on it. */ -}}
@@ -20,7 +29,7 @@
              editing markup. htmlEscape, not %q: %q escapes for Go, not for
              an HTML attribute, so a quote in the URL would break out of it
              even after the shared URL policy has cleared the scheme/host. */ -}}
-        {{ $link := printf "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">%s</a>" (htmlEscape .) (T "version_banner_latest_link") -}}
+        {{ $link := printf "<a href=\"%s\">%s</a>" (htmlEscape .) (T "version_banner_latest_link") -}}
         {{ T "version_banner_latest" (dict "Link" $link) | safeHTML -}}
       {{ end -}}
     </p>

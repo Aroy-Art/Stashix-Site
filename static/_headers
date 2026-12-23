@@ -18,5 +18,13 @@
 /css/*
   Cache-Control: public, max-age=31536000, immutable
 
+# The same files in versioned docs builds, served under /<tag>/ (see
+# scripts/build-versions.sh).
+/:version/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/:version/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /webfonts/*
   Cache-Control: public, max-age=2592000

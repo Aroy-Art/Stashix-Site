@@ -1,4 +1,4 @@
-{{- $css := resources.Get "css/stashix.css" | minify -}}
+{{- $css := slice (resources.Get "css/stashix.css") (resources.Get "css/versions.css") | resources.Concat "css/stashix-inline.css" | minify -}}
 {{- /* Preload the text faces on content pages. They are font-display: swap,
      and arriving after first paint reflowed the docs text (CLS 0.13 on
      desktop). The home page has no such shift and its LCP is the hero image,
