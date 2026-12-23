@@ -7,6 +7,7 @@
 # menu shows all releases even on old ones. Tag builds are marked archived:
 # the banner links to the same page in the latest docs, and they are served
 # with `X-Robots-Tag: noindex` so search engines only index the latest.
+# Only the docs are versioned: see prune_to_docs.
 #
 # Tags may point at commits older than this script, so the versioning pieces
 # come from the current checkout, not the tag: the shared config below (which
@@ -78,6 +79,23 @@ build() {
   )
 }
 
+# Only the docs are versioned. A tag build keeps its docs (and the assets
+# they use) and drops the landing page, blog and taxonomy pages; their URLs
+# under /<tag>/ redirect to the latest site instead.
+# prune_to_docs <tag source dir> <tag output dir> <tag>
+prune_to_docs() {
+  local src="$1" dest="$2" t="$3" name
+  local redirects="$OUT/_redirects"
+  printf '\n# %s: only the docs are versioned (scripts/build-versions.sh)\n' "$t" >>"$redirects"
+  printf '/%s / 302\n/%s/ / 302\n' "$t" "$t" >>"$redirects"
+  # Every top-level content section but docs, and Hugo's default taxonomies.
+  for name in $(find "$src/content" -mindepth 1 -maxdepth 1 -type d ! -name docs -printf '%f\n') categories tags; do
+    rm -rf "${dest:?}/$name" "$dest/_print/$name"
+    printf '/%s/%s/* /%s/:splat 302\n' "$t" "$name" "$name" >>"$redirects"
+  done
+  rm -f "$dest"/{index.html,index.md,index.xml,llms.txt,sitemap.xml,robots.txt,404.html}
+}
+
 echo "==> Latest -> $SITE_URL"
 latest="$WORK/latest.yaml"
 printf 'params:\n  version: latest\n' >"$latest"
@@ -97,5 +115,6 @@ for t in "${tags[@]}"; do
   build "$wt" "$SITE_URL$t/" "$OUT/$t" "$cfg"
   # Cloudflare Pages only reads these at the site root.
   rm -f "$OUT/$t/_headers" "$OUT/$t/_redirects"
+  prune_to_docs "$wt" "$OUT/$t" "$t"
   printf '\n/%s/*\n  X-Robots-Tag: noindex\n' "$t" >>"$OUT/_headers"
 done

@@ -107,7 +107,9 @@
           <kbd class="td-nav-search-box__kbd" aria-hidden="true">/</kbd>
         </button>
         {{- end }}
-        {{- with .Site.Params.versions }}
+        {{- /* StashiX: only the docs are versioned (scripts/build-versions.sh),
+             so the Version menu shows on docs pages only. */}}
+        {{- with and (eq .Section "docs") .Site.Params.versions }}
         {{- $menuName := $.Site.Params.version_menu | default "Version" }}
         <div class="td-nav-hover-menu td-nav-version-menu" data-td-nav-hover>
           <button type="button" class="td-nav-util" data-td-nav-hover-trigger data-td-nav-hover-open

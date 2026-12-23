@@ -10,7 +10,8 @@
      theme's script.
      Without Popover API support the list simply shows under the trigger.
      Styles: assets/css/versions.css. */ -}}
-{{- with .Site.Params.versions }}
+{{- /* Only the docs are versioned, so only docs pages get it. */ -}}
+{{- with and (eq .Section "docs") .Site.Params.versions }}
 {{- $current := $.Site.Params.version | default "latest" }}
 {{- $archived := $.Site.Params.archived_version }}
 {{- $currentName := $current }}
