@@ -40,7 +40,9 @@ menu.
 
 In the text reader, select text to highlight it or add a note, and bookmark
 any page. In the page reader, draw a box around part of a page to highlight
-it. Everything you mark is listed on the book's page, and only you can see it.
+it. Everything you mark is listed on the book's page and on the **Notes**
+page, and only you can see it. See
+[highlights, notes and bookmarks](notes/).
 
 ## Your place, everywhere {#progress}
 
@@ -48,6 +50,9 @@ Your place is saved per user as you read. It is the same place in the browser
 and in your reading apps: start a book on your phone, carry on on a Kobo or
 in KOReader, and the browser picks up where you left off. See
 [reading apps and sync](reading-apps/).
+
+To read without moving your place, choose **Read incognito**: no progress is
+saved. See [read incognito](notes/#incognito).
 
 ## Comics and books {#library-kinds}
 
@@ -77,6 +82,7 @@ Under **Settings → UI**:
   your [collections](collections/) as a shelf on the home page (on by
   default) or as a list in the sidebar.
 
+- [Notes & bookmarks](notes/): mark, name, find and export what you read.
 - [Collections](collections/): gather books and series, in your own order.
 - [Reading apps and sync](reading-apps/): OPDS, KOReader and Kobo.
 {.cards}
